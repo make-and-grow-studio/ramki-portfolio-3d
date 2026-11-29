@@ -61,15 +61,25 @@ BEATS.forEach(b => {
 });
 export const TOTAL = s;
 
-const ease = (t: number) => t * t * (3 - 2 * t);
+/*
+ * Speed along a stretch of road: pull away gently, cruise at a steady speed, brake into the stop.
+ * `r` is the share of the stretch spent accelerating (and again braking).
+ */
+function cruise(k: number, r: number) {
+  const v = 1 / (1 - r);
+  if (k < r) return v * k * k / (2 * r);
+  if (k > 1 - r) return 1 - v * (1 - k) * (1 - k) / (2 * r);
+  return v * (r / 2 + (k - r));
+}
+const smooth = (a: number, b: number, x: number) => { const t = THREE.MathUtils.clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
 /* scroll progress (0–1) → distance along the road, plus how far into a hold we are */
 export function sample(p: number) {
   const x = THREE.MathUtils.clamp(p, 0, 1) * TOTAL;
   const seg = SEGS.find(g => x <= g.s1) ?? SEGS[SEGS.length - 1];
   const k = (x - seg.s0) / Math.max(1e-6, seg.s1 - seg.s0);
-  // travel eases in and out so the auto slows down into every stop
-  const dd = seg.hold ? seg.d0 : seg.d0 + (seg.d1 - seg.d0) * ease(k);
+  const len = seg.d1 - seg.d0;
+  const dd = seg.hold ? seg.d0 : seg.d0 + len * cruise(k, Math.min(.35, 14 / Math.max(len, 1)));
   return { d: dd, beat: seg.hold ?? null, k };
 }
 
@@ -100,3 +110,16 @@ export const ride = {
   k: 0,              // how far through that stop (0–1)
   snap: false, // jump the camera straight there (used by tests and menu jumps of long distance)
 };
+
+/*
+ * Advance the ride by one frame. Called from the 3D frame loop (Scene.tsx) so the auto, the camera
+ * and everything else move in the same frame: no stutter from two loops drifting apart.
+ */
+export function stepRide(dt: number) {
+  ride.p += (ride.target - ride.p) * (1 - Math.exp(-dt * 2.4));
+  if (Math.abs(ride.target - ride.p) < 1e-6) ride.p = ride.target;
+  const { d, beat, k } = sample(ride.p);
+  ride.d = d; ride.beat = beat?.id ?? ''; ride.k = k;
+  ride.reveal = beat?.id === 'start' ? smooth(.05, .7, k) : 1;
+  ride.crane = beat?.id === 'thinking' ? smooth(0, .22, k) * (1 - smooth(.82, 1, k)) : 0;
+}

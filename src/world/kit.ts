@@ -125,7 +125,21 @@ export const M = {
   lamp: new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1.2), transparent: true, opacity: 0, toneMapped: false }),
 };
 
-export const SCULPTURE = [0, 1, 2, 3].map(v => new THREE.MeshStandardMaterial({ map: sculptureTexture(v), roughness: .85 }));
+/* Photo textures made in Google Flow (public/img/tex). They load in the background (a second or two). */
+const loader = new THREE.TextureLoader();
+export function photoTexture(url: string, mirror = false) {
+  const t = loader.load(url, tex => { tex.needsUpdate = true; });
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  t.wrapS = mirror ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
+  return t;
+}
+/* Gopuram tiers: the Flow sculpture band, shifted along for each variant so neighbouring tiers differ. */
+export const SCULPTURE = [0, 1, 2, 3].map(v => {
+  const t = photoTexture('img/tex/gopuram-tier.webp', true);
+  t.offset.x = v * .37;
+  return new THREE.MeshStandardMaterial({ map: t, roughness: .85 });
+});
+export const CROWN = new THREE.MeshStandardMaterial({ map: photoTexture('img/tex/gopuram-crown.webp', true), roughness: .85 });
 
 /* Painted shrine colours for the miniatures on each cornice. */
 export const SHRINE_COLOURS = ['#4a7fb8', '#c4605a', '#dfb25a', '#5f9d77', '#de9bb5', '#efe8d8', '#6aa3d0', '#e7d7a8'].map(c => col(c));

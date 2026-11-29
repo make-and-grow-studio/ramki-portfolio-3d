@@ -18,7 +18,7 @@ import { buildCity, buildGround } from './city';
 import { buildAuto } from './auto';
 import { M } from './kit';
 import { WorldContent } from './WorldContent';
-import { hourAt, pointAt, ride, tangentAt } from '../journey/route';
+import { hourAt, pointAt, ride, stepRide, tangentAt } from '../journey/route';
 import { useStore } from '../store';
 import { sfx, audioState } from '../audio/sound';
 
@@ -91,6 +91,7 @@ export function Scene() {
 
   useFrame((state, dt) => {
     dt = Math.min(dt, .05);
+    stepRide(dt);
     /* ---- the auto-rickshaw ---- */
     if (ride.snap) { tmp.first = true; ride.snap = false; }
     const d = ride.d;
@@ -180,7 +181,7 @@ export function Scene() {
       <Rings />
       <WorldContent />
       <EffectComposer multisampling={0} enableNormalPass={false}>
-        <N8AO aoRadius={small ? 1.6 : 2.2} intensity={small ? 2 : 2.6} distanceFalloff={1} halfRes={small} />
+        <N8AO aoRadius={small ? 1.6 : 2.2} intensity={small ? 2 : 2.6} distanceFalloff={1} halfRes />
         <Bloom luminanceThreshold={1} luminanceSmoothing={.2} intensity={.7} mipmapBlur />
         <ToneMapping mode={ToneMappingMode.AGX} />
         <HueSaturation saturation={.22} />

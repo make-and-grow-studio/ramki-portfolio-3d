@@ -3,10 +3,11 @@
  * it drives the auto-rickshaw forward and back along the road (mouse wheel, trackpad,
  * touch drag, arrow keys, space). All content stands in the city (world/WorldContent.tsx).
  */
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
+import { PerformanceMonitor } from '@react-three/drei';
 import { Scene } from './world/Scene';
-import { BEATS, TOTAL, pAtBeat, ride, sample } from './journey/route';
+import { BEATS, TOTAL, pAtBeat, ride } from './journey/route';
 import { BrushReveal } from './ui/BrushReveal';
 import { CaseDialog, Menu, ScrollCue, StartGate, Toast, TopBar } from './ui/Chrome';
 import { ThinkingPanel, ReaderText, Sheet } from './ui/Overlay';
@@ -14,12 +15,14 @@ import { useStore } from './store';
 import { sfx } from './audio/sound';
 
 const clamp = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v));
-const smooth = (a: number, b: number, x: number) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 export default function App() {
-  const started = useStore(s => s.started);
-  const [cue, setCue] = useState(true);
-  const [prog, setProg] = useState(0);
+  // progress bar and scroll cue are updated directly (not through React state) so the 3D scene never re-renders mid-ride
+  const bar = useRef<HTMLElement>(null);
+  const cue = useRef<HTMLDivElement>(null);
+  const small = Math.min(innerWidth, innerHeight) < 700;
+  const maxDpr = small ? 1.5 : 1.75;
+  const [dpr, setDpr] = useState(maxDpr);
 
   /* input → ride.target */
   useEffect(() => {
@@ -52,21 +55,17 @@ export default function App() {
     return () => { removeEventListener('wheel', wheel); removeEventListener('touchstart', ts); removeEventListener('touchmove', tm); removeEventListener('touchend', te); removeEventListener('keydown', key); removeEventListener('pointermove', pm); };
   }, []);
 
-  /* ride.target → smoothed ride (distance, reveal, crane) every frame */
+  /* interface updates that follow the ride: current stop, scroll cue, progress bar */
   useEffect(() => {
-    let raf = 0, last = performance.now(), lastStop = -2;
-    const loop = (now: number) => {
+    let raf = 0, lastStop = -2;
+    const loop = () => {
       raf = requestAnimationFrame(loop);
-      const dt = Math.min(.05, (now - last) / 1000); last = now;
-      ride.p += (ride.target - ride.p) * (1 - Math.exp(-dt * 3));
-      const { d, beat, k } = sample(ride.p);
-      ride.d = d; ride.beat = beat?.id ?? ''; ride.k = k;
-      ride.reveal = beat?.id === 'start' ? smooth(.05, .7, k) : 1;
-      ride.crane = beat?.id === 'thinking' ? smooth(0, .22, k) * (1 - smooth(.82, 1, k)) : 0;
+      // the ride itself advances in the 3D frame loop (Scene.tsx); this loop only updates the interface
+      const beat = BEATS.find(b => b.id === ride.beat), k = ride.k;
       const stop = beat && k > .12 && k < .92 ? BEATS.indexOf(beat) : -1;
       if (stop !== lastStop) { if (stop >= 0 && lastStop !== -2) sfx.whoosh(); lastStop = stop; useStore.getState().setStop(stop); }
-      setCue(ride.p < .004);
-      setProg(Math.round(ride.p * 300) / 300);
+      if (bar.current) bar.current.style.transform = `scaleX(${ride.p})`;
+      cue.current?.classList.toggle('on', useStore.getState().started && ride.p < .004);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
@@ -75,22 +74,22 @@ export default function App() {
   // handy for testing in the browser console: __ride.jump('about')
   (window as any).__ride = { ride, pAtBeat, jump: (id: string, at = .55) => { ride.target = ride.p = pAtBeat(id, at); ride.snap = true; } };
   const goTo = (id: string) => { ride.target = id === 'start' ? 0 : pAtBeat(id, .55); };
-  const small = Math.min(innerWidth, innerHeight) < 700;
-
   return (
     <>
       <div className="stage" role="img" aria-label="A ride through Madurai in an auto-rickshaw: over the Vaigai to the Meenakshi Amman temple and its four gopurams, past the Vandiyur Mariamman Teppakulam and Thirumalai Nayakkar Mahal, over the railway to Thiruparankundram at night.">
-        <Canvas shadows flat dpr={[1, small ? 1.5 : 1.75]} camera={{ fov: 46, near: .5, far: 4000 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
+        <Canvas shadows flat dpr={dpr} camera={{ fov: 46, near: .5, far: 4000 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
+          {/* if the frame rate drops, render at a lower resolution rather than stutter */}
+          <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} flipflops={3} onFallback={() => setDpr(1)} />
           <Suspense fallback={null}><Scene /></Suspense>
         </Canvas>
       </div>
       <BrushReveal />
-      <ScrollCue visible={started && cue} />
+      <ScrollCue ref={cue} />
       <TopBar />
       <Menu goTo={goTo} />
       <ThinkingPanel />
       <Sheet />
-      <div className="ride-bar" aria-hidden="true"><i style={{ transform: `scaleX(${prog})` }} /></div>
+      <div className="ride-bar" aria-hidden="true"><i ref={bar} /></div>
       <ReaderText />
       <Toast />
       <CaseDialog />

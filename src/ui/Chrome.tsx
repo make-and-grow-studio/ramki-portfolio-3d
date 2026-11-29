@@ -1,5 +1,5 @@
 /* Interface around the 3D ride: start gate, scroll cue, menu + sound (top right), toast, case dialog. */
-import { useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { CASES, EGGS, PERSON } from '../content';
 import { setSoundOn, sfx } from '../audio/sound';
@@ -48,9 +48,9 @@ export function StartGate() {
 }
 
 /* ---------- scroll cue shown on the paper before the reveal ---------- */
-export function ScrollCue({ visible }: { visible: boolean }) {
-  return <div className={`scroll-cue ${visible ? 'on' : ''}`} aria-hidden="true"><span>Scroll</span><i /></div>;
-}
+export const ScrollCue = forwardRef<HTMLDivElement>((_, ref) => (
+  <div ref={ref} className="scroll-cue" aria-hidden="true"><span>Scroll</span><i /></div>
+));
 
 /* ---------- top right: menu and sound, nothing else (as on the reference) ---------- */
 export function TopBar() {

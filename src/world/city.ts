@@ -4,7 +4,7 @@
  */
 import * as THREE from 'three';
 import { GANDHI, JUNCTION, MAHAL, PARANKUNDRAM, RAIL_X, RIVER, STREETS, TEMPLE, TEPPAKULAM, YANAIMALAI } from './layout';
-import { M, col, pick, resetSeed, rnd, rr } from './kit';
+import { M, col, pick, photoTexture, resetSeed, rnd, rr } from './kit';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { LENGTH, pointAt } from '../journey/route';
 
@@ -195,12 +195,24 @@ export function buildCity() {
   const FH = 1.3;
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), e = new THREE.Euler();
   const c = new THREE.Color();
-  [1, 2, 3].forEach(fl => {
-    const list = spots.filter(h => h.f === fl);
-    const mesh = new THREE.InstancedMesh(houseGeo(fl), [facade, facade, roof, roof, facade, facade], list.length);
+  /* Two- and three-storey houses wear the Flow photo facades (a shop, a white house, a blue house);
+     sheds and one-storey houses keep the painted facade. Photo houses get only a light tint. */
+  const PHOTO = ['img/tex/house-shop.webp', 'img/tex/house-blue.webp', 'img/tex/house-white.webp']
+    .map(u => new THREE.MeshStandardMaterial({ map: photoTexture(u), roughness: .95 }));
+  const LIGHT = ['#ffffff', '#fbf7ef', '#f2f5f8', '#fbf1ec', '#f1f6ef', '#f7f2e4'];
+  const fullGeo = houseGeo(3); // texture covers the whole wall
+  const groups: { geo: THREE.BufferGeometry; mat: THREE.Material; list: typeof spots; tint: string[] }[] = [
+    { geo: houseGeo(1), mat: facade, list: spots.filter(h => h.f === 1), tint: HOUSE },
+    ...PHOTO.map((mat, k) => ({ geo: fullGeo, mat, list: spots.filter((h, i) => h.f > 1 && i % 3 === k && !(k === 0 && h.f === 3)), tint: LIGHT })),
+  ];
+  // three-storey houses that drew the shop facade go to the blue house instead (the shop is a two-storey picture)
+  groups[2].list.push(...spots.filter((h, i) => h.f === 3 && i % 3 === 0));
+  groups.forEach(({ geo, mat, list, tint }) => {
+    const mesh = new THREE.InstancedMesh(geo, [mat, mat, roof, roof, mat, mat], list.length);
     list.forEach((h, i) => {
-      q.setFromEuler(e.set(0, h.r, 0)); p.set(h.x, 0, h.z); s.set(h.w, fl * FH + .2, h.d); m4.compose(p, q, s);
-      mesh.setMatrixAt(i, m4); mesh.setColorAt(i, c.set(pick(HOUSE)));
+      const ht = h.f === 1 ? FH + .2 : h.f === 2 ? 2 * FH + .45 : 3 * FH + .3;
+      q.setFromEuler(e.set(0, h.r, 0)); p.set(h.x, 0, h.z); s.set(h.w, ht, h.d); m4.compose(p, q, s);
+      mesh.setMatrixAt(i, m4); mesh.setColorAt(i, c.set(pick(tint)));
     });
     mesh.castShadow = mesh.receiveShadow = true;
     g.add(mesh);

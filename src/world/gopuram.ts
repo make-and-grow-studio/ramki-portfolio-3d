@@ -10,7 +10,7 @@
  * rotation and one on the east or west wall is turned 90°.
  */
 import * as THREE from 'three';
-import { M, SCULPTURE, SHRINE_COLOURS, kalasamGeo, pick, resetSeed } from './kit';
+import { M, SCULPTURE, CROWN, SHRINE_COLOURS, kalasamGeo, pick, resetSeed } from './kit';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export interface GopuramOpts {
@@ -25,7 +25,7 @@ export interface GopuramOpts {
 }
 
 /* Scale a box's UVs so the sculpture texture repeats at a fixed size instead of stretching. */
-function boxUV(geo: THREE.BoxGeometry, w: number, h: number, d: number, unit = 2.6) {
+function boxUV(geo: THREE.BoxGeometry, w: number, h: number, d: number, unit = 3.3) {
   const uv = geo.attributes.uv as THREE.BufferAttribute;
   const faceW = [d, d, w, w, w, w];
   const faceH = [h, h, d, d, h, h];
@@ -100,7 +100,7 @@ export function buildGopuram(o: GopuramOpts) {
   const wt = w * top * .92, dt = d * top * 1.35 * .96;
   const r = dt * .5;
   const vault = new THREE.CylinderGeometry(r, r, wt, 18, 1, false, 0, Math.PI).rotateZ(Math.PI / 2);
-  add(vault, SCULPTURE[(variant + 2) % 4], 0, y + .1, 0);
+  add(vault, CROWN, 0, y + .1, 0);
   const gable = new THREE.TorusGeometry(r * 1.02, r * .2, 6, 18, Math.PI).rotateY(Math.PI / 2);
   add(gable, M.ochre, wt / 2, y + .1, 0);
   add(gable, M.ochre, -wt / 2, y + .1, 0);
