@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bb14e145-0ca9-4c06-8619-83bdd2bf0626
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1f21">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ramkiuxportfolio.netlify.app/">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicons/favicon-16x16.png">
+<link rel="icon" href="img/favicons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/favicons/favicon-180x180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ramkiuxportfolio.netlify.app/">
+<meta property="og:title" content="Ramakrishnan R — UX/UI Designer">
+<meta property="og:description" content="Interactive 3D portfolio. An engineer turned experience designer, born in Madurai, working from Coimbatore.">
+<meta property="og:image" content="https://ramkiuxportfolio.netlify.app/images/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Ramakrishnan R","alternateName":"Ramki","jobTitle":"UX/UI Designer","url":"https://ramkiuxportfolio.netlify.app/","email":"mailto:ramki.uiux07@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Coimbatore","addressRegion":"Tamil Nadu","addressCountry":"IN"},"sameAs":["https://www.linkedin.com/in/ramakrishnan-r-344043233/"]}</script>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Ramakrishnan R Portfolio</title>
+<meta name="description" content="Ramakrishnan R (Ramki), UX/UI designer from Coimbatore. An interactive 3D portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Caveat:wght@500;600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+/* Make & Grow design system: drafting-sheet paper, ink, signal orange, grow green.
+   Day = paper sheet, night = iron sheet. A 3D valley diorama sits on the sheet as Fig. 01. */
+:root{
+  --bg:#dcd8cd; --frame:#f3f0e9; --soft:#e6e2d7; --ink:#191b1c; --ink-soft:#565853; --ink-faint:#9b988e;
+  --line:#191b1c21; --line-2:#191b1c3d; --line-3:#191b1c8c; --grid:#191b1c0e; --grid-major:#191b1c1a; --hatch:#191b1c12;
+  --brand:#e4551c; --brand-deep:#b8400e; --on-brand:#ffffff; --grow:#2e7a62; --grow-lift:#4fa387; --anno:#3d4f57;
+  --iron:#1c1f21; --iron-lift:#282c2e; --on-iron:#ece8de;
+  --sh:0 18px 44px -30px #191b1c6b; --sh-lift:0 28px 64px -36px #191b1c80;
+  --display:"Archivo",ui-sans-serif,system-ui,sans-serif; --body:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace; --hand:"Caveat",ui-rounded,cursive;
+  --radius:5px; --gutter:clamp(20px,6.95vw,100px); --rail-h:26px;
+  --ease-expo:cubic-bezier(.16,1,.3,1); --ease-spring:cubic-bezier(.34,1.56,.64,1);
+  --fs-label:clamp(.625rem,.6rem + .12vw,.75rem);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#141719; --frame:#1d2123; --soft:#22272a; --ink:#ece8de; --ink-soft:#a9a69d; --ink-faint:#6f6d66;
+  --line:#ece8de1c; --line-2:#ece8de36; --line-3:#ece8de80; --grid:#ece8de08; --grid-major:#ece8de12; --hatch:#ece8de0c;
+  --brand:#ef6530; --brand-deep:#e4551c; --anno:#9fb3bb; --iron:#0e1011; --iron-lift:#1a1d1f;
+  --sh:0 18px 44px -30px #000000b0; --sh-lift:0 28px 64px -36px #000000c0;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(1rem,1rem + .15vw,1.125rem)/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background-color 1s,color 1s;
+  background-image:linear-gradient(var(--grid-major) 1px,transparent 1px),linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:120;background:var(--iron)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;line-height:.95;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1720px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.label{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+.label b{color:var(--brand);font-weight:500}
+.hand{font-family:var(--hand);font-size:clamp(22px,2vw,28px);color:var(--brand);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:42px;padding:0 18px;border-radius:3px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:1px solid var(--line-2);background:transparent;color:var(--ink);cursor:pointer;transition:transform .3s var(--ease-expo),background .2s,border-color .2s,box-shadow .3s}
+.btn:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn.brand{background:var(--brand);border-color:var(--brand);color:var(--on-brand);box-shadow:0 10px 24px -14px var(--brand)}
+.btn.brand:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+.btn.sm{height:34px;padding:0 13px;font-size:11px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--line-2);border-radius:3px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);background:var(--frame)}
+.chip::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.chip.plain::before{display:none}
+.chip.live::before{background:var(--grow-lift)}
+
+/* ---------- rail + nav ---------- */
+.rail{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:var(--rail-h);z-index:110;background:var(--iron);color:#cfcabd;display:flex;align-items:center;justify-content:space-between;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+.rail .grp{display:flex;align-items:center;height:100%}
+.rail .cell{display:flex;align-items:center;gap:6px;height:100%;padding:0 12px;border-right:1px solid #ffffff14;white-space:nowrap}
+.rail .grp:last-child .cell{border-right:0;border-left:1px solid #ffffff14}
+.rail .cell i{font-style:normal;color:#7d7a72}
+.rail .logo{color:#f3f0e9;display:flex;gap:7px;align-items:center;text-decoration:none}
+.rail .logo svg{height:14px;width:auto;display:block}
+.rail .logo span{background:#e4551c;color:#fff;border-radius:99px;padding:1px 6px;font-size:9px;letter-spacing:.08em;font-family:var(--mono)}
+.rail .acc{color:#e4551c}
+.rail .plot{background:#e4551c;color:#fff;padding:1px 5px;border-radius:2px}
+.rail .dot{width:6px;height:6px;border-radius:50%;background:#4fa387;box-shadow:0 0 0 3px #4fa38733}
+.rail button.cell{background:none;border:0;border-left:1px solid #ffffff14;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.rail button.cell:hover{color:#fff}
+.rail .eggn{color:#fff}
+.nav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--rail-h));z-index:100;padding-block:14px;pointer-events:none}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nav .wrap>*{pointer-events:auto}
+.pill{display:flex;gap:2px;padding:4px;background:var(--frame);border:1px solid var(--line);border-radius:3px;box-shadow:var(--sh)}
+.pill a{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink-soft);padding:8px 12px;border-radius:2px;transition:background .2s,color .2s}
+.pill a:hover,.pill a.on{color:var(--ink);background:var(--soft)}
+.nav .right{display:flex;gap:8px;align-items:center}
+.mail{font-family:var(--mono);font-size:11px;letter-spacing:.04em;background:var(--frame);border:1px solid var(--line);border-radius:3px;padding:0 12px;height:34px;display:inline-flex;align-items:center;cursor:pointer;color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow-x:clip;padding-top:calc(var(--rail-h) + 8px);margin-top:-62px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,48px);align-items:center;min-height:clamp(560px,86vh,900px);padding-top:72px}
+.compass{position:absolute;right:-6%;top:6%;width:min(62vw,860px);aspect-ratio:1;pointer-events:none;opacity:.9}
+.compass circle,.compass line,.compass path{fill:none;stroke:var(--line-2);stroke-width:1}
+.copy{position:relative;z-index:2;display:grid;gap:22px;align-content:center}
+.copy .meta{display:flex;flex-wrap:wrap;gap:6px 14px}
+.copy h1{font-size:clamp(42px,4.9vw,86px);letter-spacing:-.045em;font-weight:700}
+.copy h1 .b{color:var(--brand);display:block}
+.copy h1 .face{display:inline-block;width:.78em;height:.78em;vertical-align:-.04em;margin-left:.08em;border-radius:4px;overflow:hidden;border:3px solid var(--frame);box-shadow:var(--sh-lift);transform:rotate(5deg);cursor:pointer;padding:0;background:var(--frame);transition:transform .5s var(--ease-spring)}
+.copy h1 .face:hover{transform:rotate(-5deg) scale(1.08)}
+.copy h1 .face img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.copy .lede{font-size:clamp(17px,1.35vw,20px);color:var(--ink-soft);max-width:44ch}
+.copy .lede strong{color:var(--ink);font-weight:600}
+.copy .cta{display:flex;flex-wrap:wrap;gap:10px}
+.copy .note{display:flex;align-items:center;gap:10px;margin-top:6px}
+.copy .note svg{width:64px;height:30px;color:var(--brand);flex:0 0 auto}
+.stage{position:relative;z-index:1;height:clamp(460px,82vh,860px);min-width:0;pointer-events:none}
+.stage>*{pointer-events:none}
+.hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.4s var(--ease-expo)}
+.hero.ready>canvas{opacity:1}
+.hero{touch-action:pan-y;background:radial-gradient(58% 72% at var(--gx,70%) var(--gy,40%),var(--sky,transparent) 0%,transparent 72%)}
+.hero .copy{pointer-events:auto}
+[hidden]{display:none!important}
+.loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);transition:opacity .6s}
+.hero.ready .loading{opacity:0;pointer-events:none}
+.tb{position:absolute;right:0;bottom:12px;display:grid;grid-template-columns:auto auto;border:1px solid var(--line-2);background:color-mix(in srgb,var(--frame) 88%,transparent);backdrop-filter:blur(6px);font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;z-index:3;pointer-events:none}
+.tb span{padding:5px 9px;border-bottom:1px solid var(--line);color:var(--ink-faint)}
+.tb span:nth-child(even){color:var(--ink);border-left:1px solid var(--line)}
+.tb span:nth-last-child(-n+2){border-bottom:0}
+.tb .acc{color:var(--brand)!important}
+.hints{position:absolute;left:0;top:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;pointer-events:none;transition:opacity .6s}
+.hints.gone{opacity:0}
+.anno{position:absolute;left:0;top:0;z-index:5;pointer-events:none;display:grid;gap:2px;padding:7px 10px 7px 12px;margin:-64px 0 0 14px;background:var(--iron);color:#ece8de;border-radius:3px;box-shadow:var(--sh-lift);white-space:nowrap;border-left:2px solid #e4551c}
+.anno::after{content:"";position:absolute;left:-14px;bottom:-22px;width:14px;height:22px;border-left:1px solid #e4551c;transform:skewX(-32deg);transform-origin:bottom}
+.anno b{font-family:var(--display);font-weight:600;font-size:14px;letter-spacing:-.01em}
+.anno span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#bdb8ab}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--brand);color:#fff;padding:8px 12px;border-radius:3px;font-family:var(--mono);font-size:12px;text-decoration:none}.skip:focus{top:calc(var(--rail-h) + 8px + env(safe-area-inset-top,0px))}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.hour-tag{position:absolute;left:0;top:0;z-index:3;pointer-events:none;margin:-22px 0 0 -18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--brand);opacity:.8}
+.sun-tag.dim{opacity:.55}
+.dock .snd svg{width:17px;height:17px}.dock .snd .x{display:none}.dock .snd.muted .x{display:block}.dock .snd.muted .w1,.dock .snd.muted .w2{display:none}.dock .snd.muted{color:var(--brand)}
+.sun-tag{position:absolute;left:0;top:0;z-index:4;pointer-events:none;margin:26px 0 0 -30px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--ink);background:var(--frame);border:1px solid var(--line-2);border-radius:2px;padding:2px 6px;white-space:nowrap}
+
+/* ---------- marquee ---------- */
+.marquee{overflow-x:clip;border-block:1px solid var(--line-2);overflow:hidden;padding-block:clamp(14px,2vw,26px) 10px}
+.track{display:flex;gap:clamp(18px,2.4vw,36px);width:max-content;align-items:center;animation:mq 38s linear infinite;font-family:var(--display);font-weight:700;font-size:clamp(44px,7.4vw,120px);letter-spacing:-.045em;line-height:1}
+.track .o{color:transparent;-webkit-text-stroke:1.2px var(--line-3)}
+.track i{display:inline-block;width:.28em;height:.28em;background:var(--brand);transform:rotate(45deg)}
+.ticker{display:flex;gap:18px;width:max-content;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);animation:mq 52s linear infinite reverse}
+.ticker b{color:var(--brand);font-weight:500}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- sections ---------- */
+.sec{padding-block:clamp(72px,10vw,150px);position:relative}
+.head{display:grid;gap:16px;margin-bottom:clamp(32px,4vw,56px)}
+.head .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.head h2{font-size:clamp(40px,6.6vw,104px);letter-spacing:-.045em;font-weight:600;max-width:15ch}
+.head h2 em{font-style:normal;color:var(--brand)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--iron);color:var(--on-iron);border-radius:var(--radius);box-shadow:var(--sh-lift);overflow:hidden}
+.metrics div{padding:clamp(20px,2.4vw,32px);border-right:1px solid #ffffff12;display:grid;gap:8px}
+.metrics div:last-child{border-right:0}
+.metrics b{font-family:var(--display);font-weight:700;font-size:clamp(36px,4vw,60px);letter-spacing:-.04em;line-height:1}
+.metrics span{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#a9a59a}
+.metrics em{font-style:normal;color:#e4551c}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button{height:34px;padding:0 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--frame);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.filters button sup{color:var(--ink-faint);font-size:10px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button[aria-pressed="true"] sup{color:var(--bg);opacity:.6}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.card{grid-column:span 6;display:flex;flex-direction:column;background:var(--frame);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--sh);overflow:hidden;transition:box-shadow .5s var(--ease-expo),transform .5s var(--ease-expo),background-color 1s}
+.card:hover{box-shadow:var(--sh-lift);transform:translateY(-3px)}
+.card.wide{grid-column:span 12;display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+.card.third{grid-column:span 4}
+.card[hidden]{display:none}
+.card .body{padding:clamp(22px,2.4vw,34px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.card .num{display:flex;align-items:center;gap:10px}
+.card .num::after{content:"";flex:1;height:1px;background:var(--line)}
+.card h3{font-size:clamp(28px,3vw,46px);letter-spacing:-.035em;font-weight:600}
+.card p{color:var(--ink-soft);font-size:16px;max-width:52ch}
+.card .tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.shot{position:relative;display:grid;place-items:end center;padding:clamp(28px,3vw,48px) clamp(32px,5vw,72px) clamp(22px,2.6vw,36px);overflow:hidden;min-width:0;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 11px),var(--soft)}
+.card.wide .shot{border-left:1px solid var(--line)}
+.card:not(.wide) .shot{border-top:1px solid var(--line);margin-top:auto}
+.shot .rev{position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--ink-faint)}
+.laptop{position:relative;width:min(92%,720px);perspective:1800px;z-index:2}
+.laptop .lid{position:relative;background:linear-gradient(#2a2a2a,#0f0f0f);border-radius:14px 14px 5px 5px;padding:2.3% 2.3% 3.1%;transform:rotateX(9deg);transform-origin:50% 100%;box-shadow:0 34px 60px -24px #191b1c90,inset 0 0 0 1px #ffffff12;transition:transform .8s var(--ease-expo)}
+.laptop .lid::before{content:"";position:absolute;top:1.1%;left:50%;width:5px;height:5px;border-radius:50%;background:#333;transform:translateX(-50%)}
+.laptop .scr{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:3px;background:#000}
+.laptop .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.laptop .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff1c,#ffffff00 38%);pointer-events:none}
+.laptop .base{height:13px;width:118%;margin-left:-9%;background:linear-gradient(180deg,#e7e8eb,#a9acb2 70%,#7f8289);border-radius:2px 2px 16px 16px/2px 2px 12px 12px;box-shadow:0 18px 26px -12px #191b1c99;position:relative}
+.laptop .base::after{content:"";position:absolute;top:0;left:50%;width:16%;height:5px;transform:translateX(-50%);background:#8f9298;border-radius:0 0 8px 8px}
+.card:hover .laptop .lid{transform:rotateX(0)}
+.browser{position:absolute;z-index:1;width:48%;right:6%;top:10%;border-radius:6px;overflow:hidden;box-shadow:0 24px 50px -18px #191b1c90;border:1px solid var(--line);transform:rotate(3deg) translateY(10px);transition:transform .8s var(--ease-expo);background:#111}
+.browser .bar{display:flex;align-items:center;gap:5px;height:20px;padding:0 9px;background:#232323}
+.browser .bar i{width:7px;height:7px;border-radius:50%}
+.browser .bar i:nth-child(1){background:#ff5f57}.browser .bar i:nth-child(2){background:#febc2e}.browser .bar i:nth-child(3){background:#28c840}
+.browser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card:hover .browser{transform:rotate(5deg) translate(14px,-6px)}
+.has-back .laptop{width:min(82%,640px);justify-self:start;margin-left:2%}
+.phones{display:flex;gap:14px;align-items:flex-end;justify-content:center}
+.phone{flex:0 0 auto;width:clamp(92px,10vw,160px);border-radius:22px;border:6px solid #1c1f21;overflow:hidden;background:#fff;box-shadow:0 26px 40px -18px #191b1c90;transition:transform .6s var(--ease-spring)}
+.phone img{display:block;width:100%}
+.phone:nth-child(2){transform:translateY(-18px)}.phone:nth-child(3){transform:translateY(-6px)}.phone:nth-child(4){transform:translateY(-14px)}
+.card:hover .phone:nth-child(odd){transform:translateY(-24px)}
+.nda{position:relative;width:100%;aspect-ratio:16/8;border:1px dashed var(--line-3);border-radius:3px;display:grid;align-content:center;padding:24px;gap:8px;background:repeating-linear-gradient(135deg,var(--hatch) 0 1px,transparent 1px 7px)}
+.nda b{font-family:var(--display);font-size:clamp(26px,3vw,42px);letter-spacing:-.03em;line-height:.95;color:var(--ink-faint)}
+.nda .dot{position:absolute;top:14px;left:16px}
+.regions{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.rings .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:center}
+.rings h2{font-size:clamp(34px,4.6vw,72px);letter-spacing:-.045em;font-weight:600}
+.rings h2 .dim{color:var(--ink-faint)}
+.ring-box{position:relative;width:min(100%,540px);justify-self:center;aspect-ratio:1}
+.ring-box svg{width:100%;height:100%;overflow:visible}
+.ring{fill:transparent;stroke:var(--line-3);stroke-width:1;cursor:pointer;transition:stroke .3s,stroke-width .3s}
+.ring.val{stroke-dasharray:5 6}
+.ring.hot{stroke:var(--brand);stroke-width:2.5}
+.ring-hit{fill:transparent;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke}
+.ring-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.16em;fill:var(--ink-soft);text-anchor:middle;pointer-events:none}
+.ring-lbl.hot{fill:var(--brand)}
+.core{fill:var(--brand);cursor:pointer}
+.core-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;fill:#fff;text-anchor:middle;pointer-events:none}
+.layers{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0 18px}
+.layers button{height:32px;padding:0 11px;border:1px solid var(--line-2);border-radius:3px;background:var(--frame);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--ink-soft)}
+.layers button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.layer-card{background:var(--iron);color:var(--on-iron);border-radius:var(--radius);padding:24px;display:grid;gap:12px;min-height:210px;box-shadow:var(--sh-lift)}
+.layer-card h3{font-size:30px;letter-spacing:-.03em;font-weight:600}
+.layer-card p{color:#b9b5aa}
+.layer-card .label{color:#a9a59a}
+.layer-card .where{display:flex;flex-wrap:wrap;gap:6px}
+.layer-card .chip{background:transparent;border-color:#ffffff26;color:#d6d2c6}
+.talk .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,5vw,90px);align-items:center}
+.talk h2{font-size:clamp(56px,9vw,150px);letter-spacing:-.05em;font-weight:700;line-height:.86}
+.talk h2 em{font-style:normal;color:var(--brand)}
+.talk .copy2 p{color:var(--ink-soft);margin:20px 0 22px;max-width:44ch}
+.desk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(64px,auto);gap:16px;padding:clamp(18px,3vw,36px);border-radius:var(--radius);background:repeating-linear-gradient(135deg,#ffffff06 0 1px,transparent 1px 10px),var(--iron);box-shadow:var(--sh-lift)}
+.obj{position:relative;border:0;cursor:pointer;text-align:left;transition:transform .45s var(--ease-spring),box-shadow .35s;box-shadow:0 12px 22px rgba(0,0,0,.4);text-decoration:none;font-family:var(--body)}
+.obj:hover{transform:rotate(0deg) translateY(-6px)!important;z-index:2}
+.notebook{grid-column:1/span 2;grid-row:1/span 3;background:linear-gradient(90deg,#c74a17 0 10px,#e4551c 10px);border-radius:3px 8px 8px 3px;padding:20px 18px;transform:rotate(-3deg);color:#fff;display:flex;flex-direction:column;justify-content:space-between;min-height:230px}
+.notebook .lbl{background:#fff;color:#e4551c;font-family:var(--mono);font-size:10px;letter-spacing:.12em;padding:3px 7px;align-self:flex-start;text-transform:uppercase}
+.notebook strong{font-family:var(--display);font-size:22px;line-height:1.02;letter-spacing:-.02em}
+.notebook small{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+.resume{grid-column:3/span 2;grid-row:1/span 3;background:#f3f0e9;color:#191b1c;border-radius:2px;padding:18px;transform:rotate(2deg);display:flex;flex-direction:column;gap:7px;min-height:230px}
+.resume b{font-family:var(--display);font-size:19px;letter-spacing:-.02em}
+.resume .st{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:#e4551c;border:1px solid #e4551c;padding:2px 6px;align-self:flex-start;text-transform:uppercase}
+.resume i{display:block;height:5px;border-radius:3px;background:#dcd8cd}
+.resume i:nth-of-type(3n){width:70%}
+.resume .go{margin-top:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#2e7a62}
+.callbtn{grid-column:5/span 2;grid-row:1/span 2;display:grid;place-items:center;gap:8px;background:#282c2e;border-radius:6px;padding:16px;transform:rotate(-2deg);color:#ece8de}
+.callbtn .knob{width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ff9a6a,#e4551c 55%,#b8400e);box-shadow:0 0 0 6px #1c1f21,0 0 26px #e4551c80;display:grid;place-items:center;color:#fff}
+.callbtn .knob svg{width:24px;height:24px}
+.callbtn small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em}
+.envelope{grid-column:5/span 2;grid-row:3/span 2;background:#e9e1cf;color:#4a4335;border-radius:3px;padding:14px;transform:rotate(3deg);overflow:hidden;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.envelope::before{content:"";position:absolute;inset:0 0 auto;height:58%;background:linear-gradient(to bottom right,transparent 49.5%,#d8cfba 50%) left/50.5% 100% no-repeat,linear-gradient(to bottom left,transparent 49.5%,#d8cfba 50%) right/50.5% 100% no-repeat}
+.envelope .wax{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#e4551c;color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;box-shadow:0 2px 0 #9a3510}
+.envelope span{position:relative;font-family:var(--mono);font-size:11px;word-break:break-all}
+.stamp{grid-column:1/span 2;grid-row:4/span 2;background:#2e7a62;color:#e8f2ee;padding:14px;transform:rotate(-5deg);border-radius:2px;outline:3px dashed #e9e1cf;outline-offset:-1px;display:flex;flex-direction:column;justify-content:space-between;min-height:120px}
+.stamp b{font-family:var(--display);font-size:30px;line-height:1}
+.stamp small{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.coffee{grid-column:3/span 2;grid-row:4/span 2;justify-self:center;align-self:end;position:relative;width:124px;height:156px;background:none;box-shadow:none;transform:rotate(0);padding:0}
+.coffee:hover{box-shadow:none}
+.coffee svg{width:100%;height:100%;overflow:visible;display:block}
+.coffee .tum{transform-origin:60px 120px;transition:transform .5s var(--ease-spring)}
+.coffee.pour .tum{animation:sip 1s var(--ease-expo)}
+@keyframes sip{30%{transform:rotate(-10deg) translateY(-6px)}100%{transform:none}}
+.coffee .foam{transform-origin:60px 35px}
+.coffee.pour .foam{animation:froth 1s ease-out}
+@keyframes froth{40%{transform:scale(1.06,1.5)}100%{transform:none}}
+.coffee .st{fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;opacity:0;filter:blur(1.4px);animation:rise 3.2s ease-in-out infinite}
+.coffee .st:nth-of-type(2){animation-delay:1.05s}.coffee .st:nth-of-type(3){animation-delay:2.1s}
+@keyframes rise{0%{opacity:0;transform:translateY(8px) scaleY(.6)}35%{opacity:.6}100%{opacity:0;transform:translateY(-16px) scaleY(1.15) skewX(10deg)}}
+.coffee small{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:#a9a59a;text-transform:uppercase}
+.ruler{grid-column:1/-1;grid-row:6;height:46px;border-radius:2px;background:#e9dfbf;color:#5d5235;transform:rotate(-.6deg);display:flex;align-items:flex-end;justify-content:space-between;padding:0 14px 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;background-image:repeating-linear-gradient(90deg,#5d5235 0 1px,transparent 1px 10px),repeating-linear-gradient(90deg,#5d5235 0 1px,transparent 1px 50px);background-size:100% 9px,100% 16px;background-repeat:no-repeat;cursor:default}
+.alarm{grid-column:5/span 2;grid-row:5;justify-self:end;align-self:center;display:flex;align-items:center;gap:10px;background:#282c2e;color:#ece8de;border-radius:99px;padding:6px 14px 6px 6px;user-select:none;-webkit-user-select:none;touch-action:none}
+.alarm .bell{position:relative;width:36px;height:36px;border-radius:50%;background:#f3e3dc;color:#e4551c;display:grid;place-items:center}
+.alarm .bell svg{width:18px;height:18px}
+.alarm .bell::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(#e4551c calc(var(--p,0)*1turn),transparent 0);mask:radial-gradient(circle,transparent 19px,#000 20px);-webkit-mask:radial-gradient(circle,transparent 19px,#000 20px)}
+.alarm small{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.contact-list{display:grid;border-top:1px solid var(--line-2)}
+.contact-list div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.contact-list dt{width:90px}
+.contact-list dd{margin:0;flex:1;min-width:0;font-weight:500;user-select:all;word-break:break-word}
+footer{border-top:1px solid var(--line-2);padding-block:22px 110px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;display:flex;align-items:center;gap:4px;padding:4px;background:var(--frame);border:1px solid var(--line-2);border-radius:3px;box-shadow:var(--sh-lift);max-width:calc(100vw - 20px)}
+.dock button{height:34px;display:inline-flex;align-items:center;gap:8px;padding:0 11px;border:0;background:transparent;border-radius:2px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);cursor:pointer;white-space:nowrap}
+.dock button:hover{background:var(--soft);color:var(--ink)}
+.dock button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.dock .sep{width:1px;height:20px;background:var(--line-2)}
+.dock .orb{width:14px;height:14px;border-radius:50%;background:#ffb347;box-shadow:0 0 10px #ffb34799}
+.dock .night .orb{background:#e8ecf7;box-shadow:inset -5px -2px 0 #6c7896}
+.timepop{position:fixed;left:50%;bottom:calc(66px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:95;width:min(400px,calc(100vw - 24px));background:var(--frame);border:1px solid var(--line-2);border-radius:var(--radius);padding:16px;box-shadow:var(--sh-lift);display:grid;gap:12px}
+.timepop[hidden]{display:none}
+.timepop .top{display:flex;justify-content:space-between}
+.timepop input[type=range]{width:100%;accent-color:var(--brand);height:28px}
+.timepop .ticks{display:flex;justify-content:space-between;margin-top:-6px}
+.timepop .row{display:flex;gap:6px;flex-wrap:wrap}
+dialog{border:1px solid var(--line-2);border-radius:var(--radius);background:var(--bg);color:var(--ink);padding:0;width:min(940px,calc(100vw - 32px));max-height:min(88vh,940px);box-shadow:var(--sh-lift)}
+dialog::backdrop{background:#191b1c99;backdrop-filter:blur(4px)}
+.dlg{padding:clamp(22px,4vw,44px);display:grid;gap:22px}
+.dlg header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.dlg h2{font-size:clamp(36px,6vw,72px);letter-spacing:-.045em;font-weight:600;margin-top:10px}
+.dlg .lead{font-size:20px;color:var(--ink)}
+.dlg p{color:var(--ink-soft)}
+.dlg .close{width:40px;height:40px;border-radius:3px;border:1px solid var(--line-2);background:var(--frame);cursor:pointer;font-size:20px;flex:0 0 auto}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.steps div{border:1px solid var(--line);border-radius:var(--radius);padding:16px;background:var(--frame)}
+.steps b{display:block;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.02em;margin:6px 0}
+.steps span{font-family:var(--mono);font-size:11px;color:var(--brand)}
+.steps p{font-size:14px}
+.dlg .shot{border:1px solid var(--line);border-radius:var(--radius)}
+.honest{font-style:italic;font-size:15px;border-left:2px solid var(--brand);padding-left:14px}
+.toast{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:130;background:#1c1f21;color:#ece8de;border-radius:3px;padding:11px 16px;font-size:14px;font-weight:500;box-shadow:var(--sh-lift);transition:.35s var(--ease-expo);max-width:calc(100vw - 32px);display:flex;gap:10px;align-items:center;border-left:2px solid #e4551c}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast b{font-family:var(--mono);font-size:11px;background:#e4551c;color:#fff;border-radius:2px;padding:2px 6px;flex:0 0 auto}
+
+@media (max-width:1100px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:64px}
+  .stage{height:clamp(420px,70vh,640px);margin-inline:calc(-1 * var(--gutter))}
+  .tb{right:var(--gutter)} .hints{left:var(--gutter)}
+  .hero{--gx:50%;--gy:72%}
+  .card,.card.third{grid-column:span 12}
+  .card.wide{grid-template-columns:minmax(0,1fr)}
+  .card.wide .shot{border-left:0;border-top:1px solid var(--line)}
+  .rings .wrap,.talk .wrap{grid-template-columns:minmax(0,1fr)}
+  .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metrics div:nth-child(2){border-right:0}
+  .metrics div:nth-child(-n+2){border-bottom:1px solid #ffffff12}
+  .compass{width:110vw;right:-30%;top:10%}
+}
+@media (max-width:760px){
+  .rail .hide-s,.pill,.mail,.nav .chip{display:none}
+  .nav .wrap{justify-content:flex-end}
+  .has-back .laptop{width:min(92%,720px);margin-left:0;justify-self:center}
+  .shot{padding-left:16px;padding-right:16px}
+  .phones{gap:7px}
+  .phone{width:clamp(66px,19vw,96px);border-width:4px;border-radius:15px}
+  .phone:nth-child(2){transform:translateY(-11px)}.phone:nth-child(3){transform:translateY(-4px)}.phone:nth-child(4){transform:translateY(-8px)}
+  .card:hover .phone:nth-child(odd){transform:translateY(-14px)}
+  .shot .rev{top:6px;right:8px}
+  .browser{display:none}
+  .desk{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}
+  .notebook,.resume,.callbtn,.envelope,.stamp,.coffee,.ruler,.alarm{grid-column:auto;grid-row:auto}
+  .notebook,.resume{min-height:190px}
+  .envelope{grid-column:1/-1;min-height:104px}
+  .envelope span{font-size:12px;word-break:normal;overflow-wrap:anywhere}
+  .notebook strong{font-size:18px}
+  .notebook small,.resume .go,.callbtn small,.alarm small,.stamp small,.coffee small{white-space:nowrap;font-size:9px}
+  .resume b{font-size:15px;white-space:nowrap}
+  .ruler{font-size:9px;letter-spacing:.02em}
+  .contact-list dd{font-size:15px}
+  .ruler,.alarm{grid-column:1/-1}
+  .alarm{justify-self:start}
+  .coffee{margin-bottom:22px}
+  .dock .tabs{display:none}
+  .dock .snd span{display:none}
+  .tb span:nth-child(-n+4){display:none}
+}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#work">Skip to work</a>
+<div class="rail" role="banner">
+  <div class="grp">
+    <a class="logo cell" href="#top" aria-label="Ramki — top of page">
+      <svg viewBox="0 0 1040 410" role="img" aria-label="ramki"><defs><clipPath id="rkK"><rect x="621" y="140" width="200" height="160"/></clipPath></defs>
+        <g transform="translate(40 40)" fill="none" stroke="currentColor" stroke-width="46" stroke-linecap="butt">
+          <path d="M60 300V218a55 55 0 0 1 55-55h23"/><circle cx="240" cy="220" r="57"/><path d="M297 140v160"/>
+          <path d="M367 300V140M367 300V205a46 46 0 0 1 92 0v95M459 205a46 46 0 0 1 92 0v95"/>
+          <path d="M621 300V40"/><g clip-path="url(#rkK)" stroke-width="44"><path d="M627 246 753 106"/><path d="M665 212 757 330"/></g>
+          <path d="M805 300V140"/><circle cx="805" cy="78" r="36" stroke="#e4551c" stroke-width="17"/>
+          <polygon points="839.5,112.5 869.5,180 879.5,158.4 901.7,177.9 911.7,167.3 890,148.8 910.4,139.7" fill="#e4551c" stroke="#e4551c" stroke-width="5" stroke-linejoin="round"/>
+        </g></svg>
+      <span>UX</span></a>
+    <span class="cell hide-s"><i>Sheet</i> <b id="sheetN">01</b><i>/04</i></span>
+    <span class="cell acc hide-s" id="sheetName">Valley</span>
+    <span class="cell hide-s"><i>Scale</i> 1:1</span>
+    <span class="cell hide-s"><i>Rev</i> 2026.11</span>
+  </div>
+  <div class="grp">
+    <button class="cell" type="button" data-snd aria-pressed="true"><i>Sound</i> <span class="eggn" data-snd-lbl>On</span></button>
+    <button class="cell" id="eggs" type="button" title="Hidden details on this page"><i>Secrets</i> <span class="eggn" id="eggCount">0/9</span></button>
+    <span class="cell hide-s"><i>Plot</i> <span class="plot" id="plot">0%</span></span>
+    <span class="cell"><span class="dot"></span> Live <span id="liveClock">--:--</span></span>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <span class="chip live">Taking projects · 2027</span>
+    <div class="pill" id="pill">
+      <a href="#work" data-sec="work">Work</a>
+      <a href="#thinking" data-sec="thinking">Thinking</a>
+      <a href="#talk" data-case="about">About</a>
+      <a href="#talk" data-sec="talk">Contact</a>
+    </div>
+    <div class="right">
+      <button class="mail" type="button" data-copy="ramki.uiux07@gmail.com">ramki.uiux07@gmail.com</button>
+      <a class="btn brand sm" href="#talk">Start a project</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="top" aria-label="Introduction">
+  <canvas id="sky" aria-label="Interactive 3D model of Madurai and the Palani hills: the Meenakshi Amman temple with its golden lotus tank, Kodai lake, a jasmine field, the Pillar Rocks, a railway and a tower with a panoramic lift. The light follows your local time." role="img"></canvas>
+  <div class="anno" id="anno" hidden><b></b><span></span></div>
+  <span class="sun-tag" id="sunTag" hidden></span>
+  <span class="sun-tag" id="moonTag" hidden></span>
+  <span class="hour-tag" hidden>06:00</span><span class="hour-tag" hidden>12:00</span><span class="hour-tag" hidden>18:00</span><span class="hour-tag" hidden>00:00</span>
+  <svg class="compass" viewBox="0 0 800 800" aria-hidden="true"><circle cx="400" cy="400" r="398"/><circle cx="400" cy="400" r="92"/><line x1="400" y1="400" x2="-60" y2="660"/><line x1="400" y1="400" x2="400" y2="780"/><path d="M492 400 A92 92 0 0 0 400 308"/></svg>
+  <div class="wrap">
+    <div class="copy">
+      <div class="meta"><span class="label"><b>UX / UI Designer</b> — Coimbatore → Worldwide</span></div>
+      <h1>Hi, I'm Ramki.<button class="face" id="face" aria-label="Flip photo"><img src="img/portrait.webp" alt="Ramakrishnan" width="720" height="720"></button><span class="b">I design how products feel.</span></h1>
+      <p class="lede">An electronics engineer turned experience designer. I design <strong>product UX, web experiences and interfaces</strong> for clients in the UK, Australia, Qatar and India, and I build what I design.</p>
+      <div class="cta"><a class="btn brand" href="#work">See the work</a><a class="btn" href="#talk">Get in touch</a></div>
+      <div class="note"><span class="hand">psst… that's Madurai, where I'm from — drag the sun</span><svg viewBox="0 0 64 30" fill="none" aria-hidden="true"><path d="M2 24c14 6 34 4 52-14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M46 8l9 1-2 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="stage" id="stage3d">
+      <span class="loading label" id="loading">Plotting Fig. 01…</span>
+      <img class="poster" id="poster" src="img/valley-poster.webp" alt="The Kovai valley model: a hill temple, mountain railway, lake and a tower with a glass lift" width="1200" height="1000" hidden>
+      <div class="hints" id="hints"><span class="chip">Drag the sun or moon round the orbit</span><span class="chip">Click anything</span><span class="chip">Drag to rotate</span></div>
+      <div class="tb" aria-hidden="true"><span>Fig.</span><span class="acc">01 — Madurai</span><span>Scale</span><span>1 : 5000</span><span>Time</span><span id="tbTime">--</span><span>Drawn</span><span>Ramki</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track"><span>Product UX</span><i></i><span class="o">Web experiences</span><i></i><span>Interaction</span><i></i><span class="o">Build</span><i></i><span>Product UX</span><i></i><span class="o">Web experiences</span><i></i><span>Interaction</span><i></i><span class="o">Build</span><i></i></div>
+  <div class="ticker"><span>Coimbatore → Worldwide</span><b>•</b><span>UK · Ireland · Qatar · India · Australia</span><b>•</b><span>Engineer turned designer</span><b>•</b><span>MSc UX Design · Portsmouth · Jan 2027</span><b>•</b><span>Coimbatore → Worldwide</span><b>•</b><span>UK · Ireland · Qatar · India · Australia</span><b>•</b><span>Engineer turned designer</span><b>•</b><span>MSc UX Design · Portsmouth · Jan 2027</span><b>•</b></div>
+</div>
+
+<section class="sec" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="head">
+      <div class="row"><span class="label"><b>Work</b> / Selected 2024–2026</span><span class="label">Sheet 02</span></div>
+      <h2 id="work-h">Things I've designed. <em>Most of them are live.</em></h2>
+    </div>
+    <div class="metrics" style="margin-bottom:28px">
+      <div><b>12</b><span>Projects on this sheet</span></div>
+      <div><b>5</b><span>Regions · UK to Australia</span></div>
+      <div><b>2<em>+</em></b><span>Years of practice</span></div>
+      <div><b>01<em>.</em>27</b><span>MSc UX starts · Portsmouth</span></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px">
+      <div class="filters" id="filters" role="group" aria-label="Filter work">
+        <button data-f="all" aria-pressed="true">All <sup>12</sup></button>
+        <button data-f="case" aria-pressed="false">Case studies <sup>2</sup></button>
+        <button data-f="web" aria-pressed="false">Web <sup>5</sup></button>
+        <button data-f="ent" aria-pressed="false">Enterprise <sup>2</sup></button>
+        <button data-f="concept" aria-pressed="false">Concepts <sup>3</sup></button>
+      </div>
+      <span class="hand" style="font-size:24px">hover a laptop ↓</span>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="card wide" data-cat="case">
+        <div class="body">
+          <div class="num"><span class="label"><b>01</b> Case study · Product UX</span></div>
+          <h3>Nepty</h3>
+          <p>A digital ecosystem for everyday life inside a gated community. Billing, services, helpdesk, SOS, chat and a neighbourhood feed in one calm home.</p>
+          <div class="tags"><span class="chip plain">6 modules</span><span class="chip plain">Competitive review</span><span class="chip plain">Mobile</span></div>
+          <div class="acts"><button class="btn brand sm" data-case="nepty">Read case study →</button></div>
+        </div>
+        <div class="shot"><span class="rev">REV 01</span>
+          <div class="phones" aria-hidden="true">
+            <div class="phone"><img src="img/nepty-amenities.webp" alt="" loading="lazy"></div>
+            <div class="phone"><img src="img/nepty-passes.webp" alt="" loading="lazy"></div>
+            <div class="phone"><img src="img/nepty-ticket.webp" alt="" loading="lazy"></div>
+            <div class="phone"><img src="img/nepty-community.webp" alt="" loading="lazy"></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card wide" data-cat="case">
+        <div class="body">
+          <div class="num"><span class="label"><b>02</b> Case study · Web + build · Coimbatore</span></div>
+          <h3>Eivaa Homess</h3>
+          <p>A home builder with no website, given a digital experience that carries what it believes and how its homes feel to live in. Designed in Figma, then built with AI-assisted development.</p>
+          <div class="tags"><span class="chip plain">Design → build</span><span class="chip plain">Room sequence</span><span class="chip live">Live</span></div>
+          <div class="acts"><button class="btn brand sm" data-case="eivaa">Read case study →</button><a class="btn sm" href="https://www.eivaahomess.in" target="_blank" rel="noopener">Visit site ↗</a></div>
+        </div>
+        <div class="shot has-back"><span class="rev">REV 02</span>
+          <div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><img src="img/eivaa-2.webp" alt="" loading="lazy"></div>
+          <div class="laptop"><div class="lid"><div class="scr"><img src="img/eivaa-shot.webp" alt="Eivaa Homess homepage: aerial view of the villa community with the headline Homes Designed for Life to Unfold" loading="lazy"></div></div><div class="base"></div></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="web">
+        <div class="body">
+          <div class="num"><span class="label"><b>03</b> UK · Corporate / multi-sector</span></div>
+          <h3>Samko Holdings</h3>
+          <p>Hospitality, real estate, energy, healthcare and restaurants under one office. The site moves a visitor from story, to sectors, to contact.</p>
+          <div class="acts"><button class="btn sm" data-case="samko">How it's structured</button><a class="btn sm" href="https://samko-holdings.com/" target="_blank" rel="noopener">Visit ↗</a></div>
+        </div>
+        <div class="shot has-back">
+          <div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><img src="img/samko-2.webp" alt="" loading="lazy"></div>
+          <div class="laptop"><div class="lid"><div class="scr"><img src="img/samko-shot.webp" alt="Samko Holdings homepage with a dark globe and gold headline" loading="lazy"></div></div><div class="base"></div></div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="web">
+        <div class="body">
+          <div class="num"><span class="label"><b>04</b> UK · Restaurant</span></div>
+          <h3>Raasa</h3>
+          <p>Modern Indian dining in Locksbottom, London. Menu discovery up front and a booking path that works on a phone.</p>
+          <div class="acts"><a class="btn sm" href="https://www.raasarestaurant.co.uk/" target="_blank" rel="noopener">Visit ↗</a></div>
+        </div>
+        <div class="shot"><div class="laptop"><div class="lid"><div class="scr"><img src="img/raasa-shot.webp" alt="Raasa homepage with plated dishes and a Book now button" loading="lazy"></div></div><div class="base"></div></div></div>
+      </article>
+
+      <article class="card third" data-cat="web">
+        <div class="body">
+          <div class="num"><span class="label"><b>05</b> UK · Hospitality</span></div>
+          <h3>Raven's Ait</h3>
+          <p>Island venue on the Thames. Gallery-first, built to turn browsing into bookings.</p>
+          <div class="acts"><a class="btn sm" href="https://ravensait.co.uk/" target="_blank" rel="noopener">Visit ↗</a></div>
+        </div>
+        <div class="shot"><div class="laptop"><div class="lid"><div class="scr"><img src="img/ravens-shot.webp" alt="Raven's Ait homepage showing the island venue" loading="lazy"></div></div><div class="base"></div></div></div>
+      </article>
+
+      <article class="card third" data-cat="web">
+        <div class="body">
+          <div class="num"><span class="label"><b>06</b> UK · Service / retail</span></div>
+          <h3>Whitfield</h3>
+          <p>Service station and partner food brands. Clear services, simple actions, local trust.</p>
+          <div class="acts"><a class="btn sm" href="https://whitfieldservicestation.co.uk/" target="_blank" rel="noopener">Visit ↗</a></div>
+        </div>
+        <div class="shot"><div class="laptop"><div class="lid"><div class="scr"><img src="img/whitfield-shot.webp" alt="Whitfield Service Station homepage" loading="lazy"></div></div><div class="base"></div></div></div>
+      </article>
+
+      <article class="card third" data-cat="web">
+        <div class="body">
+          <div class="num"><span class="label"><b>07</b> Australia · E-commerce</span></div>
+          <h3>Fastnangs</h3>
+          <p>One flow from landing to completed order: discover, decide, order, receive. 24/7 across Sydney.</p>
+          <div class="acts"><button class="btn sm" data-case="fastnangs">See the flow</button></div>
+        </div>
+        <div class="shot"><div class="laptop"><div class="lid"><div class="scr"><img src="img/fastnangs-shot.webp" alt="Fastnangs homepage with product banners" loading="lazy"></div></div><div class="base"></div></div></div>
+      </article>
+
+      <article class="card" data-cat="ent">
+        <div class="body">
+          <div class="num"><span class="label"><b>08</b> Enterprise UX · Information architecture</span></div>
+          <h3>Construction ERP portal</h3>
+          <p>Procurement, inventory, planning and approvals. Dense operational data organised into repeatable workflows.</p>
+        </div>
+        <div class="shot"><div class="nda"><span class="chip dot">In progress · Under NDA</span><b>Systems<br>+ workflows</b><span class="label">Redacted views available on request</span></div></div>
+      </article>
+
+      <article class="card" data-cat="ent">
+        <div class="body">
+          <div class="num"><span class="label"><b>09</b> Operational UX · Data &amp; monitoring</span></div>
+          <h3>L&amp;T piling-rig monitoring</h3>
+          <p>Live rig telemetry and maintenance. Real-time status made legible for people working in the field.</p>
+        </div>
+        <div class="shot"><div class="nda"><span class="chip dot">In progress · Under NDA</span><b>Data<br>+ operations</b><span class="label">Redacted views available on request</span></div></div>
+      </article>
+
+      <article class="card third" data-cat="concept"><div class="body"><div class="num"><span class="label"><b>10</b> UK · Hospitality concept</span></div><h3>Warren House Hotel</h3><p>Heritage architecture, room experiences and an effortless booking flow for a premium hotel.</p></div></article>
+      <article class="card third" data-cat="concept"><div class="body"><div class="num"><span class="label"><b>11</b> Qatar · Enterprise B2B</span></div><h3>Salam Technologies</h3><p>Enterprise technology platform designed for clarity, credibility and lead generation.</p></div></article>
+      <article class="card third" data-cat="concept"><div class="body"><div class="num"><span class="label"><b>12</b> India · Public sector concept</span></div><h3>National Cyber Security Service</h3><p>A service platform for a national audience, built on trust signals and institutional clarity.</p></div></article>
+    </div>
+    <div class="regions"><span class="label">Delivered for</span><span class="chip plain">UK</span><span class="chip plain">Ireland</span><span class="chip plain">Qatar</span><span class="chip plain">India</span><span class="chip plain">Australia</span></div>
+  </div>
+</section>
+
+<section class="sec rings" id="thinking" aria-labelledby="rings-h">
+  <div class="wrap">
+    <div>
+      <span class="label"><b>Thinking</b> / How I work · Sheet 03</span>
+      <h2 id="rings-h" style="margin-top:18px"><span class="dim">I stopped thinking only about the screen.</span> I started thinking about the experience.</h2>
+      <div class="layers" id="layers" role="group" aria-label="Choose a layer">
+        <button data-layer="interface" aria-pressed="true">Interface</button><button data-layer="flow" aria-pressed="false">Flow</button><button data-layer="context" aria-pressed="false">Context</button><button data-layer="task" aria-pressed="false">Task</button><button data-layer="user" aria-pressed="false">User</button><button data-layer="validation" aria-pressed="false">Validation</button>
+      </div>
+      <div class="layer-card" aria-live="polite">
+        <span class="label" id="lyIdx">Layer 1 of 6</span>
+        <h3 id="lyName">Interface</h3>
+        <p id="lyText"></p>
+        <div class="where" id="lyWhere"></div>
+      </div>
+    </div>
+    <div class="ring-box"><svg viewBox="0 0 520 520" id="ringSvg" role="img" aria-label="Six concentric rings: interface at the centre, then flow, context, task, user and validation on the outside"></svg></div>
+  </div>
+</section>
+
+<section class="sec talk" id="talk" aria-labelledby="talk-h" tabindex="-1">
+  <div class="wrap">
+    <div class="desk" aria-label="Desk of contact objects">
+      <button class="obj notebook" type="button" data-case="about"><span class="lbl">About me</span><strong>An engineer who learned to design for people</strong><small>Notebook · open me</small></button>
+      <a class="obj resume" href="images/Ramakrishnan-R-Resume.pdf" target="_blank" rel="noopener"><span class="st">Résumé</span><b>Ramakrishnan R</b><i></i><i></i><i></i><i></i><i></i><i></i><span class="go">Open CV · Nov 2026 ↗</span></a>
+      <a class="obj callbtn" href="tel:+918778621851" aria-label="Call +91 87786 21851"><span class="knob"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><small>CALL ME</small></a>
+      <button class="obj envelope" type="button" data-copy="ramki.uiux07@gmail.com" aria-label="Copy email address ramki.uiux07@gmail.com"><span class="wax">R</span><span>ramki.uiux07@gmail.com</span></button>
+      <a class="obj stamp" href="https://www.linkedin.com/in/ramakrishnan-r-344043233/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><small>Postage · IN</small><b>in</b><small>/ramakrishnan-r</small></a>
+      <button class="obj coffee" type="button" id="coffee" aria-label="Filter coffee in a steel tumbler and dabara. Click for a refill">
+        <svg viewBox="0 0 120 150" aria-hidden="true">
+          <defs>
+            <linearGradient id="stl" x1="0" x2="1"><stop offset="0" stop-color="#6f747a"/><stop offset=".14" stop-color="#c9ced3"/><stop offset=".3" stop-color="#f7f9fa"/><stop offset=".42" stop-color="#b4b9bf"/><stop offset=".62" stop-color="#8a8f95"/><stop offset=".8" stop-color="#d7dbdf"/><stop offset="1" stop-color="#5f6469"/></linearGradient>
+            <linearGradient id="stlD" x1="0" x2="1"><stop offset="0" stop-color="#4b4f54"/><stop offset=".5" stop-color="#9aa0a6"/><stop offset="1" stop-color="#3f4347"/></linearGradient>
+            <linearGradient id="stlV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".0"/><stop offset=".6" stop-color="#000" stop-opacity=".0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+            <radialGradient id="foam" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#f1dcbc"/><stop offset=".45" stop-color="#d4ab7c"/><stop offset=".85" stop-color="#9a6a40"/><stop offset="1" stop-color="#6b4528"/></radialGradient>
+            <radialGradient id="shd"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="60" cy="140" rx="56" ry="8" fill="url(#shd)"/>
+          <ellipse cx="60" cy="109" rx="52" ry="10" fill="url(#stlD)"/>
+          <ellipse cx="60" cy="110.5" rx="46" ry="7.4" fill="#3a2a20" opacity=".55"/>
+          <g class="tum">
+            <path d="M32.5 34 L39 124 Q60 130 81 124 L87.5 34 Z" fill="url(#stl)"/>
+            <path d="M32.5 34 L39 124 Q60 130 81 124 L87.5 34 Z" fill="url(#stlV)"/>
+            <path d="M35 58 Q60 63 85 58" stroke="#00000026" stroke-width="1.2" fill="none"/>
+            <path d="M37.6 96 Q60 101 82.4 96" stroke="#00000026" stroke-width="1.2" fill="none"/>
+            <path d="M44 41 L48.5 121" stroke="#fff" stroke-opacity=".7" stroke-width="3" stroke-linecap="round"/>
+            <path d="M74 42 L71.5 120" stroke="#fff" stroke-opacity=".25" stroke-width="1.6" stroke-linecap="round"/>
+            <ellipse cx="60" cy="34" rx="28.5" ry="6" fill="#eef0f2" stroke="#7d8288" stroke-width="1"/>
+            <ellipse cx="60" cy="34.8" rx="25" ry="4.6" fill="#4a3426"/>
+            <g class="foam">
+              <ellipse cx="60" cy="35.3" rx="24" ry="4.1" fill="url(#foam)"/>
+              <circle cx="52" cy="35" r="1.1" fill="#fbefd9" opacity=".9"/><circle cx="57" cy="33.9" r=".8" fill="#fbefd9" opacity=".8"/><circle cx="66" cy="35.6" r="1.3" fill="#fbefd9" opacity=".75"/><circle cx="70.5" cy="34.4" r=".7" fill="#fbefd9" opacity=".8"/><circle cx="61.5" cy="36.4" r=".6" fill="#fbefd9" opacity=".7"/>
+            </g>
+          </g>
+          <path d="M8 108 Q9.5 138 60 139 Q110.5 138 112 108 Q60 121 8 108 Z" fill="url(#stl)"/>
+          <path d="M8 108 Q9.5 138 60 139 Q110.5 138 112 108 Q60 121 8 108 Z" fill="url(#stlV)"/>
+          <path d="M8 108 Q60 121 112 108" stroke="#fbfcfd" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+          <path d="M18 118 Q30 134 52 136" stroke="#fff" stroke-opacity=".55" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+          <path class="st" d="M50 27 C43 19 57 13 50 3"/><path class="st" d="M60 25 C53 17 67 10 60 0"/><path class="st" d="M70 27 C63 19 77 13 70 3"/>
+        </svg>
+        <small>Filter coffee · fuel</small>
+      </button>
+      <button class="obj alarm" type="button" id="alarm" aria-label="Hold for three seconds"><span class="bell"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Zm4 4h4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><small>Hold 3s</small></button>
+      <div class="obj ruler" aria-label="Location: Coimbatore, 11.0168 north, 76.9558 east"><span>0</span><span>COIMBATORE · 11.0168° N · 76.9558° E</span><span>30 cm</span></div>
+    </div>
+    <div class="copy2">
+      <span class="label"><b>Contact</b> / Sheet 04</span>
+      <span class="hand" style="display:block;margin-top:14px">a little about me — it's all on the desk</span>
+      <h2 id="talk-h" style="margin-top:10px">Let's<br><em>talk.</em></h2>
+      <p>Open the notebook to read who I am, pull out the CV, or pick something to reach me. Sound is on by default; the switch is in the top rail.</p>
+      <dl class="contact-list">
+        <div><dt class="label">Email</dt><dd>ramki.uiux07@gmail.com</dd><button class="btn sm" data-copy="ramki.uiux07@gmail.com">Copy</button></div>
+        <div><dt class="label">Phone</dt><dd>+91 87786 21851</dd><button class="btn sm" data-copy="+918778621851">Copy</button></div>
+        <div><dt class="label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ramakrishnan-r-344043233/" target="_blank" rel="noopener">/in/ramakrishnan-r ↗</a></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span class="label">© 2026 Ramakrishnan R · Est. Coimbatore</span><span class="label">Set in Archivo, Instrument Sans &amp; JetBrains Mono · Made with filter coffee</span></div></footer>
+
+<div class="dock" role="group" aria-label="Time of day and work shortcuts">
+  <button id="timebtn" aria-expanded="false" aria-controls="timepop" aria-label="Change the time of day"><span class="orb"></span><span id="timeLbl">--:--</span></button>
+  <span class="sep"></span>
+  <button class="snd" type="button" data-snd aria-pressed="true" aria-label="Mute sound" title="Sound (M)">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="w1" d="M16 9.5a3.5 3.5 0 0 1 0 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="w2" d="M18.5 7a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span data-snd-lbl>On</span>
+  </button>
+  <span class="sep tabs"></span>
+  <button class="tab tabs" data-tab="case" aria-pressed="false">Cases</button>
+  <button class="tab tabs" data-tab="web" aria-pressed="false">Web</button>
+  <button class="tab tabs" data-tab="ent" aria-pressed="false">Enterprise</button>
+</div>
+<div class="timepop" id="timepop" hidden>
+  <div class="top"><label class="label" for="tslider">Time of day</label><span class="label" id="tsVal">--</span></div>
+  <input type="range" id="tslider" min="0" max="23.95" step="0.05" value="12">
+  <div class="ticks label" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
+  <div class="row"><button class="btn sm" data-jump="6.25">Sunrise</button><button class="btn sm" data-jump="12">Noon</button><button class="btn sm" data-jump="18.05">Sunset</button><button class="btn sm" data-jump="21.5">Night</button></div>
+  <div class="row"><button class="btn brand sm" id="playDay">▶ Play a whole day</button><button class="btn sm" id="nowBtn">Back to my time</button></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<dialog id="dlg" aria-labelledby="dlgTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+/* sound: synthesized with Web Audio, nothing to download. Soft, low-passed, with a short room reverb. */
+const SND = { on: store.get('rr-sound', true), ctx: null, master: null, nb: null, motor: null, dry: null, wet: null };
+function ac() {
+  if (!SND.on) return null;
+  if (!SND.ctx) {
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    const c = SND.ctx = new C(); SND.master = c.createGain(); SND.master.gain.value = .32;
+    const tone = c.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 5200;
+    const comp = c.createDynamicsCompressor(); comp.threshold.value = -20; comp.ratio.value = 4;
+    const conv = c.createConvolver(); const len = c.sampleRate * 1.6, ir = c.createBuffer(2, len, c.sampleRate);
+    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+    conv.buffer = ir; SND.dry = c.createGain(); SND.wet = c.createGain(); SND.dry.gain.value = .8; SND.wet.gain.value = .3;
+    SND.master.connect(tone); tone.connect(SND.dry).connect(comp); tone.connect(conv).connect(SND.wet).connect(comp); comp.connect(c.destination);
+  }
+  if (SND.ctx.state === 'suspended') SND.ctx.resume();
+  return SND.ctx;
+}
+function noise(c) { if (SND.nb) return SND.nb; const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return SND.nb = b; }
+function env(g, t, a, peak, dur) { g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(.0001, t + dur); }
+function tone(c, f, t, peak, dur, type = 'sine', a = .012, dest) { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); o.connect(g).connect(dest || SND.master); env(g, t, a, peak, dur); o.start(t); o.stop(t + dur + .05); return o; }
+function hiss(c, t, dur, peak, type, freq, q = 1, dest) { const n = c.createBufferSource(); n.buffer = noise(c); const f = c.createBiquadFilter(); f.type = type; f.frequency.setValueAtTime(freq, t); f.Q.value = q; const g = c.createGain(); n.connect(f).connect(g).connect(dest || SND.master); env(g, t, Math.min(.08, dur / 3), peak, dur); n.start(t, Math.random()); n.stop(t + dur + .05); return f; }
+// a soft bell/marimba-like note: fundamental + fast-decaying overtone
+function ping(c, f, t, peak, dur, dest) { tone(c, f, t, peak, dur, 'sine', .008, dest); tone(c, f * 2.76, t, peak * .18, dur * .25, 'sine', .004, dest); tone(c, f * .5, t, peak * .25, dur * .6, 'sine', .01, dest); }
+const sfx = {
+  whistle() { const c = ac(); if (!c) return; const t = c.currentTime;
+    // a mellow two-note steam whistle (flute-like), then a few soft chuffs
+    [[659, 0], [988, .01]].forEach(([f, d]) => { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(), l = c.createOscillator(), lg = c.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f * .96, t + d); o.frequency.linearRampToValueAtTime(f, t + d + .25); l.frequency.value = 4.5; lg.gain.value = 3; l.connect(lg).connect(o.frequency); lp.type = 'lowpass'; lp.frequency.value = 1400; o.connect(lp).connect(g).connect(SND.master); g.gain.setValueAtTime(.0001, t + d); g.gain.exponentialRampToValueAtTime(.09, t + d + .18); g.gain.setValueAtTime(.09, t + d + .55); g.gain.exponentialRampToValueAtTime(.0001, t + d + 1.1); o.start(t + d); l.start(t + d); o.stop(t + 1.3); l.stop(t + 1.3); });
+    hiss(c, t, 1.0, .02, 'bandpass', 1800, 1.2);
+    for (let k = 0; k < 6; k++) sfx.chuff(t + 1.0 + k * .3, .8 - k * .1); },
+  chuff(t, v = .6) { const c = ac(); if (!c) return; t = t ?? c.currentTime; const f = hiss(c, t, .22, .09 * v, 'lowpass', 700); f.frequency.exponentialRampToValueAtTime(200, t + .22); },
+  plop() { const c = ac(); if (!c) return; const t = c.currentTime;
+    const o = tone(c, 620, t, .12, .3); o.frequency.exponentialRampToValueAtTime(230, t + .2);
+    hiss(c, t + .03, .5, .02, 'bandpass', 1200, 1.4);
+    [[.22, 1046], [.38, 1318]].forEach(([d, f], i) => ping(c, f, t + d, .035 - i * .01, .5)); },
+  chime() { const c = ac(); if (!c) return; const t = c.currentTime; ping(c, 1046.5, t, .09, 1.4); ping(c, 1318.5, t + .36, .08, 1.6); },
+  motor(on) { const c = ac(); if (!c) return;
+    if (on && !SND.motor) { const t = c.currentTime, o = c.createOscillator(), o2 = c.createOscillator(), lp = c.createBiquadFilter(), g = c.createGain(); o.type = 'sine'; o.frequency.value = 62; o2.type = 'triangle'; o2.frequency.value = 124; lp.type = 'lowpass'; lp.frequency.value = 180; o.connect(lp); o2.connect(lp); lp.connect(g).connect(SND.master); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + .6); o.start(t); o2.start(t); o.frequency.linearRampToValueAtTime(70, t + 3); SND.motor = { o, o2, g }; }
+    if (!on && SND.motor) { const t = c.currentTime, m = SND.motor; m.g.gain.cancelScheduledValues(t); m.g.gain.setValueAtTime(m.g.gain.value, t); m.g.gain.exponentialRampToValueAtTime(.0001, t + .6); m.o.stop(t + .7); m.o2.stop(t + .7); SND.motor = null; } },
+  doors() { const c = ac(); if (!c) return; const t = c.currentTime; const f = hiss(c, t, .6, .02, 'bandpass', 600, 1.2); f.frequency.exponentialRampToValueAtTime(1300, t + .55); ping(c, 523, t + .58, .03, .5); },
+  whoosh() { const c = ac(); if (!c) return; const t = c.currentTime; for (let k = 0; k < 3; k++) { const f = hiss(c, t + k * .36, .6, .045 - k * .01, 'bandpass', 300, 1.8); f.frequency.exponentialRampToValueAtTime(900, t + k * .36 + .4); } },
+  bell() { const c = ac(); if (!c) return; const t = c.currentTime; [[392, .09, 3.4], [784, .035, 2.4], [1176, .018, 1.6], [1960, .006, 1]].forEach(([f, p, d]) => tone(c, f, t, p, d, 'sine', .01)); },
+  twinkle() { const c = ac(); if (!c) return; const t = c.currentTime; [1568, 1976, 2349, 2794].forEach((f, i) => ping(c, f, t + i * .08, .03, .7)); },
+  pour() { const c = ac(); if (!c) return; const t = c.currentTime; const f = hiss(c, t, .9, .035, 'bandpass', 800, 2.5); const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 12; lg.gain.value = 300; l.connect(lg).connect(f.frequency); l.start(t); l.stop(t + 1); ping(c, 659, t + .85, .03, .5); },
+  alarm() { const c = ac(); if (!c) return; const t = c.currentTime; for (let k = 0; k < 3; k++) { ping(c, 880, t + k * .24, .05, .2); ping(c, 659, t + k * .24 + .12, .04, .2); } },
+  found() { const c = ac(); if (!c) return; const t = c.currentTime; ping(c, 784, t, .05, .5); ping(c, 1175, t + .12, .05, .8); },
+  tick() { const c = ac(); if (!c) return; ping(c, 2093, c.currentTime, .02, .18); }
+};
+/* nature ambience: a soft breeze, sparse birdsong by day, crickets at night */
+const AMB = { started: false, gain: null, vis: 1 };
+function ambTone(c, f0, f1, t, dur, peak, type = 'sine') { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(6000, f1 * 1.6); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); o.connect(lp).connect(g).connect(AMB.gain); env(g, t, Math.min(.03, dur / 3), peak, dur); o.start(t); o.stop(t + dur + .03); }
+const birds = [
+  (c, t) => { const n = 2 + Math.floor(Math.random() * 3), base = 2200 + Math.random() * 700; for (let i = 0; i < n; i++) { const f = base * (1 + (Math.random() - .4) * .2); ambTone(c, f, f * (Math.random() < .5 ? 1.25 : .8), t + i * .17, .11, .022); } },
+  (c, t) => { const f = 3400 + Math.random() * 600; for (let i = 0; i < 8; i++) ambTone(c, f, f * 1.06, t + i * .06, .035, .012); },
+  (c, t) => { let f = 560 + Math.random() * 60; for (let i = 0; i < 3; i++) { ambTone(c, f, f * 1.18, t + i * .7, .16, .022); ambTone(c, f * 1.25, f * 1.5, t + i * .7 + .2, .3, .026); f *= 1.08; } },
+  (c, t) => { ambTone(c, 2600, 1900, t, .26, .02); ambTone(c, 1900, 2700, t + .3, .22, .018); }
+];
+function cricket(c, t) { const f = 3900 + Math.random() * 300; for (let k = 0; k < 3; k++) ambTone(c, f, f, t + k * .06, .03, .006, 'triangle'); }
+function startAmbient() {
+  const c = ac(); if (!c || AMB.started) return; AMB.started = true;
+  AMB.gain = c.createGain(); AMB.gain.gain.value = .9; AMB.gain.connect(SND.master);
+  const n = c.createBufferSource(); n.buffer = noise(c); n.loop = true; const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260; const wg = c.createGain(); wg.gain.value = .02;
+  const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = .06; lg.gain.value = 110; l.connect(lg).connect(lp.frequency); l.start();
+  n.connect(lp).connect(wg).connect(AMB.gain); n.start();
+  (function next() {
+    const ctx = SND.ctx, d = daylight(T.t);
+    if (SND.on && ctx && ctx.state === 'running') {
+      const t = ctx.currentTime + .05;
+      if (d > .45) { if (Math.random() < .7) birds[Math.random() < .3 && T.t < 10 ? 2 : Math.floor(Math.random() * birds.length)](ctx, t); }
+      else { cricket(ctx, t); if (Math.random() < .4) cricket(ctx, t + .4); }
+      AMB.gain.gain.setTargetAtTime((d > .45 ? .9 : .7) * AMB.vis, ctx.currentTime, .4);
+    }
+    setTimeout(next, d > .45 ? 2800 + Math.random() * 5000 : 1100 + Math.random() * 900);
+  })();
+}
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { if (SND.on) startAmbient(); }, { once: true, passive: true }));
+new IntersectionObserver(([e]) => { AMB.vis = .15 + .85 * e.intersectionRatio; }, { threshold: [0, .25, .5, .75, 1] }).observe(document.getElementById('top'));
+document.addEventListener('visibilitychange', () => { if (!SND.ctx) return; if (document.hidden) SND.ctx.suspend(); else if (SND.on) SND.ctx.resume(); });
+
+const sndBtns = $$('[data-snd]');
+function renderSnd() { sndBtns.forEach(b => { b.setAttribute('aria-pressed', SND.on); b.setAttribute('aria-label', SND.on ? 'Mute sound' : 'Unmute sound'); b.classList.toggle('muted', !SND.on); const l = b.querySelector('[data-snd-lbl]'); if (l) l.textContent = SND.on ? 'On' : 'Off'; }); }
+function setSound(on) { SND.on = on; store.set('rr-sound', on); if (!on) { sfx.motor(false); SND.ctx?.suspend(); } else { if (SND.ctx) SND.ctx.resume(); startAmbient(); sfx.found(); } renderSnd(); }
+sndBtns.forEach(b => b.addEventListener('click', () => setSound(!SND.on)));
+addEventListener('keydown', e => { if (e.key.toLowerCase() === 'm' && !e.target.closest('input,textarea') && !e.metaKey && !e.ctrlKey) setSound(!SND.on); });
+renderSnd();
+
+const toastEl = $('#toast'); let toastT;
+function toast(html, ms = 3400) { toastEl.innerHTML = html; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), ms); }
+const EGGS = {
+  sun: 'You moved the sun. Time bends for designers.',
+  train: 'Whistle! The blue-and-cream express pulling out of Madurai Junction.',
+  turbine: 'Spun the wind turbines. The Palani hills are full of them.',
+  lift: 'Ding. Top floor. My UX career started at KONE Elevators.',
+  star: 'Shooting star. Make a wish.',
+  temple: 'Lamps lit at the Meenakshi Amman temple. I was born in Madurai, in its shadow.',
+  coffee: 'Filter coffee refilled. Most of this site ran on it.',
+  rings: 'Explored all six rings, from interface to validation.',
+  sos: 'Held the alarm. Nepty\'s SOS works the same way: hold to trigger.'
+};
+const HINTS = { sun: 'drag the sun along its orange orbit', train: 'click the train', turbine: 'click a wind turbine', lift: 'click the tower and ride the lift', star: 'click the night sky', temple: 'visit the hill temple after dark', coffee: 'there\'s coffee on the desk', rings: 'explore every ring', sos: 'something on the desk wants to be held' };
+const TOTAL = Object.keys(EGGS).length;
+const found = new Set(store.get('rr-eggs2', []).filter(k => EGGS[k]));
+const renderEggs = () => { $('#eggCount').textContent = `${found.size}/${TOTAL}`; };
+function egg(id) { if (found.has(id)) return false; setTimeout(() => sfx.found(), 250); found.add(id); store.set('rr-eggs2', [...found]); renderEggs(); toast(`<b>${found.size}/${TOTAL}</b>${EGGS[id]}`); if (found.size === TOTAL) setTimeout(() => toast(`<b>${TOTAL}/${TOTAL}</b>You found everything. Now you really should hire me.`, 4200), 3600); return true; }
+renderEggs();
+$('#eggs').addEventListener('click', () => { const left = Object.keys(EGGS).filter(k => !found.has(k)); toast(left.length ? `<b>${found.size}/${TOTAL}</b>Hint: ${HINTS[left[0]]}.` : `<b>${TOTAL}/${TOTAL}</b>All found. Thank you for playing.`); });
+
+const nowH = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600; };
+const T = { t: nowH(), mode: 'live' };
+const fmt = h => { h = ((h % 24) + 24) % 24; let hh = Math.floor(h), mm = Math.floor((h - hh) * 60); const ap = hh < 12 ? 'am' : 'pm'; hh = hh % 12 || 12; return `${hh}:${String(mm).padStart(2, '0')} ${ap}`; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const daylight = t => smooth(5.5, 6.9, t) * (1 - smooth(17.5, 18.9, t));
+const warmth = t => Math.min(1, Math.exp(-((t - 6.4) ** 2) / .45) + Math.exp(-((t - 18.0) ** 2) / .5));
+const ist = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Asia/Kolkata' });
+const stage = $('#stage3d'), hero = $('#top'), timebtn = $('#timebtn'), pop = $('#timepop'), slider = $('#tslider');
+const mix3 = (a, b, k) => a.map((v, i) => Math.round(v + (b[i] - v) * k));
+let lastTheme = null, lastLbl = '', lastH = -1, prev = performance.now(), lastSlow = 0;
+function loop(now) {
+  const dt = Math.min(.1, (now - prev) / 1000); prev = now;
+  if (T.mode === 'live') T.t = nowH(); else if (T.mode === 'play') T.t = (T.t + dt * 1.1) % 24;
+  const day = daylight(T.t), th = day > .5 ? 'light' : 'dark';
+  if (th !== lastTheme) { root.dataset.theme = th; lastTheme = th; timebtn.classList.toggle('night', th === 'dark'); }
+  const lbl = fmt(T.t);
+  if (lbl !== lastLbl) { if (lastLbl && T.mode === 'manual' && Math.floor(T.t) !== Math.floor(+lastH || -1)) sfx.tick(); lastH = T.t; lastLbl = lbl; $('#timeLbl').textContent = lbl; $('#tbTime').textContent = lbl + (T.mode === 'live' ? ' · yours' : ''); $('#tsVal').textContent = lbl + (T.mode === 'live' ? ' · your time' : T.mode === 'play' ? ' · playing' : ''); if (document.activeElement !== slider) slider.value = T.t.toFixed(2); }
+  if (now - lastSlow > 250) {
+    lastSlow = now; $('#liveClock').textContent = ist.format(new Date()) + ' IST';
+    const w = warmth(T.t), dawn = T.t < 12;
+    const glow = mix3([240, 236, 226], dawn ? [255, 196, 150] : [255, 160, 110], w);
+    const dark = [20, 23, 25];
+    const c1 = day > .5 ? mix3([236, 233, 224], glow, Math.min(1, w * 1.2)) : mix3(dark, [70, 52, 70], w * 1.4);
+    const c2 = day > .5 ? [220, 216, 205] : dark;
+    hero.style.setProperty('--sky', `rgb(${c1})`);
+    const max = document.documentElement.scrollHeight - innerHeight; $('#plot').textContent = Math.round(scrollY / Math.max(1, max) * 100) + '%';
+  }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+timebtn.addEventListener('click', () => { pop.hidden = !pop.hidden; timebtn.setAttribute('aria-expanded', !pop.hidden); });
+document.addEventListener('click', e => { if (!pop.hidden && !e.target.closest('#timepop,#timebtn')) { pop.hidden = true; timebtn.setAttribute('aria-expanded', 'false'); } });
+slider.addEventListener('input', () => { T.t = +slider.value; T.mode = 'manual'; lastLbl = ''; egg('sun'); });
+$$('[data-jump]').forEach(b => b.addEventListener('click', () => { T.t = +b.dataset.jump; T.mode = 'manual'; lastLbl = ''; }));
+$('#playDay').addEventListener('click', () => { T.mode = T.mode === 'play' ? 'manual' : 'play'; $('#playDay').textContent = T.mode === 'play' ? '❚❚ Pause' : '▶ Play a whole day'; if (T.mode === 'play') hero.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); });
+$('#nowBtn').addEventListener('click', () => { T.mode = 'live'; lastLbl = ''; $('#playDay').textContent = '▶ Play a whole day'; });
+let hintGone = false; const hideHint = () => { if (!hintGone) { hintGone = true; $('#hints').classList.add('gone'); } };
+window.RR = { T, egg, toast, found, daylight, warmth, reduce, hideHint, fmt, sfx, setSound, setManual: t => { T.t = (t + 24) % 24; T.mode = 'manual'; lastLbl = ''; } };
+
+const SHEETS = { top: ['01', 'Madurai'], work: ['02', 'Work'], thinking: ['03', 'Thinking'], talk: ['04', 'Contact'] };
+const so = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const s = SHEETS[e.target.id]; $('#sheetN').textContent = s[0]; $('#sheetName').textContent = s[1]; $$('#pill a').forEach(a => a.classList.toggle('on', a.dataset.sec === e.target.id)); }), { rootMargin: '-45% 0px -50% 0px' });
+Object.keys(SHEETS).forEach(id => so.observe(document.getElementById(id)));
+
+let flipped = false;
+$('#face').addEventListener('click', () => { flipped = !flipped; $('#face img').src = flipped ? 'img/profile-bw.webp' : 'img/portrait.webp'; });
+
+function filter(f) {
+  $$('#filters button').forEach(x => x.setAttribute('aria-pressed', x.dataset.f === f));
+  $$('.dock .tab').forEach(x => x.setAttribute('aria-pressed', x.dataset.tab === f));
+  $$('#grid .card').forEach(c => c.hidden = !(f === 'all' || c.dataset.cat === f));
+}
+$$('#filters button').forEach(b => b.addEventListener('click', () => filter(b.dataset.f)));
+$$('.dock .tab').forEach(b => b.addEventListener('click', () => { filter(b.getAttribute('aria-pressed') === 'true' ? 'all' : b.dataset.tab); $('#work').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }));
+
+const LAYERS = [
+  { id: 'interface', r: 46, text: 'Type, colour, layout, components. Where I started, and still the layer people touch first.', where: ['Raasa', 'Raven\'s Ait', 'Eivaa Homess'] },
+  { id: 'flow', r: 92, text: 'The path between screens. Fastnangs is built as one flow: discover, decide, order, receive.', where: ['Fastnangs', 'Nepty'] },
+  { id: 'context', r: 132, text: 'Where and when the product is used. At KONE that meant lift technicians in a service environment, not someone at a desk.', where: ['KONE', 'L&T rig monitoring'] },
+  { id: 'task', r: 170, text: 'What a person is trying to get done. In Nepty a request becomes a ticket with a visible lifecycle: raised, assigned, on site, resolved.', where: ['Nepty', 'Construction ERP'] },
+  { id: 'user', r: 206, text: 'Who they are and what they need. Samko serves investors, guests and partners across five sectors with one clear structure.', where: ['Samko Holdings', 'Nepty'] },
+  { id: 'validation', r: 240, text: 'Does it work for people? Nepty hasn\'t been usability-tested yet, and these are the questions I\'d test next. This is the layer my MSc is for.', where: ['MSc · Portsmouth', 'Nepty next steps'] }
+];
+const NS = 'http://www.w3.org/2000/svg', svg = $('#ringSvg');
+const mk = (t, a) => { const el = document.createElementNS(NS, t); for (const k in a) el.setAttribute(k, a[k]); return el; };
+LAYERS.slice(1).reverse().forEach(L => {
+  const g = mk('g', { 'data-layer': L.id });
+  g.append(mk('circle', { cx: 260, cy: 260, r: L.r, class: 'ring' + (L.id === 'validation' ? ' val' : '') }), mk('circle', { cx: 260, cy: 260, r: L.r, class: 'ring-hit' }));
+  const bg = mk('rect', { x: 260 - L.id.length * 4.6 - 8, y: 260 - L.r - 14, width: L.id.length * 9.2 + 16, height: 16, fill: 'var(--bg)' });
+  const t = mk('text', { x: 260, y: 260 - L.r - 2, class: 'ring-lbl' }); t.textContent = L.id.toUpperCase();
+  g.append(bg, t); svg.append(g);
+});
+const core = mk('g', { 'data-layer': 'interface' }); core.append(mk('circle', { cx: 260, cy: 260, r: 46, class: 'core' }));
+const ct = mk('text', { x: 260, y: 264, class: 'core-t' }); ct.textContent = 'INTERFACE'; core.append(ct); svg.append(core);
+const seen = new Set();
+function pick(id) {
+  const i = LAYERS.findIndex(l => l.id === id), L = LAYERS[i];
+  $('#lyIdx').textContent = `Layer ${i + 1} of 6`; $('#lyName').textContent = id[0].toUpperCase() + id.slice(1);
+  $('#lyText').textContent = L.text; $('#lyWhere').innerHTML = L.where.map(w => `<span class="chip">${w}</span>`).join('');
+  $$('#layers button').forEach(b => b.setAttribute('aria-pressed', b.dataset.layer === id));
+  $$('g[data-layer]', svg).forEach(g => { const on = g.dataset.layer === id; g.querySelector('.ring')?.classList.toggle('hot', on); g.querySelector('.ring-lbl')?.classList.toggle('hot', on); });
+  seen.add(id); if (seen.size === 6) egg('rings');
+}
+$$('#layers button').forEach(b => b.addEventListener('click', () => pick(b.dataset.layer)));
+$$('g[data-layer]', svg).forEach(g => { g.addEventListener('click', () => pick(g.dataset.layer)); g.addEventListener('mouseenter', () => pick(g.dataset.layer)); });
+pick('interface');
+
+const phones = (...n) => `<div class="shot"><div class="phones">${n.map(s => `<div class="phone"><img src="img/nepty-${s}.webp" alt="Nepty ${s} screen"></div>`).join('')}</div></div>`;
+const laptop = (src, alt) => `<div class="shot"><div class="laptop"><div class="lid" style="transform:none"><div class="scr"><img src="${src}" alt="${alt}"></div></div><div class="base"></div></div></div>`;
+const steps = arr => `<div class="steps">${arr.map(([t, d], i) => `<div><span>${String(i + 1).padStart(2, '0')}</span><b>${t}</b><p>${d}</p></div>`).join('')}</div>`;
+const CASES = {
+  nepty: { k: ['Case study', 'Product UX'], t: 'Nepty', html: `<p class="lead">A digital ecosystem for everyday life inside a gated community.</p>
+    <p>I reviewed four kinds of existing product. Visitor-first gate apps approve guests fast, but everything beyond the gate feels bolted on. Billing portals handle dues but nothing about safety or community. RWA admin tools manage records while treating residents as an afterthought. Neighbourhood feeds are lively but have no operational backbone. Nepty's answer: one calm home where everyday tasks, requests, community and protection coexist.</p>
+    ${phones('home', 'amenities', 'passes', 'ticket', 'community')}
+    ${steps([['Billing', 'Dues sit on the home screen, beside everything else.'], ['Services', 'Amenities, halls and facilities, grouped and bookable.'], ['Helpdesk', 'Requests become tickets with a visible lifecycle.'], ['SOS', 'Hold-to-trigger, reachable from every screen.'], ['Chat', 'Residents talk to each other, apart from operations.'], ['Feed', 'Association notices and neighbourhood updates.']])}
+    <p class="honest">The competitive review is a desk review of patterns, not user research. No usability testing has been run on Nepty yet. Next I'd test whether the most important actions are obvious, whether residents can finish tasks without help, which services create the most friction, and whether the information architecture matches real behaviour.</p>` },
+  eivaa: { k: ['Case study', 'Web experience + build'], t: 'Eivaa Homess', html: `<p class="lead">From no digital presence to a digital experience.</p>
+    <p>A home builder in Coimbatore with no website, given a site that carries what it believes and how its homes feel to live in. Full-bleed architecture sells a way of living ahead of specs or plans.</p>
+    ${laptop('img/eivaa-shot.webp', 'Eivaa Homess homepage')}
+    ${steps([['Journey', 'About, projects, gallery and contact carry a visitor toward an enquiry.'], ['Craft', 'Crafted villas and meaningful living: villas, not just houses.'], ['Belief', 'Homes designed for life to unfold: comfort, balance, Vastu.'], ['Trust', '"Embrace generations" frames the brand as permanent and dependable.']])}
+    ${laptop('img/eivaa-rooms.webp', 'Horizontal room sequence with a progress line')}
+    <p><strong style="color:var(--ink)">I don't stop at the Figma file.</strong> I define the experience, AI-assisted development turns it into working code faster, and I review the build against the intent and refine it. I direct and review the code; I don't present myself as a software engineer.</p>
+    <p><a class="btn sm" href="https://www.eivaahomess.in" target="_blank" rel="noopener">eivaahomess.in ↗</a></p>` },
+  samko: { k: ['UK deep dive', 'Corporate'], t: 'Samko Holdings', html: `<p class="lead">Designing clarity for a complex organisation.</p>
+    <p>Hospitality, real estate, energy, healthcare and restaurants under one office: multiple sectors, multiple audiences, one broad organisation.</p>
+    ${laptop('img/samko-shot.webp', 'Samko Holdings homepage')}
+    ${steps([['Information architecture', 'Many businesses, one clear structure.'], ['Sector grouping', 'Each business visible as part of the group.'], ['Navigation', 'A short top level and one call to action.'], ['Visual storytelling', 'Story first, then sectors, then contact.']])}
+    ${laptop('img/samko-2.webp', 'Samko Holdings What we do section with key figures and sector cards')}` },
+  fastnangs: { k: ['Australia', 'E-commerce'], t: 'Fastnangs', html: `<p class="lead">Not to inform, but to move a visitor from landing to a completed order.</p>
+    <p>Fast delivery across Sydney, with product selection, ordering and secure checkout in one flow. Open 24/7, 20–40 minutes to the door, as stated on the client's site.</p>
+    ${laptop('img/fastnangs-shot.webp', 'Fastnangs homepage')}
+    ${steps([['Discover', 'Banners and navigation surface the product lines.'], ['Decide', 'Size, spec and benefit lead each banner.'], ['Order', 'Persistent cart, then secure checkout.'], ['Receive', '20–40 minute delivery, 24/7, Sydney-wide.']])}` },
+  about: { k: ['Notebook', 'About me'], t: 'Hi, I\'m Ramki.', html: `<p class="lead">Senior UX/UI Designer at IVA Technos, and Founder &amp; Design Director at Make &amp; Grow Studios.</p>
+    <p>I studied Electronics &amp; Communication Engineering at KPR Institute of Engineering and Technology. A 10-month internship at KONE Elevators showed me UX as a structured way to solve problems for real people, and I've worked that way since: community apps, enterprise systems, and websites for clients in the UK, Australia, Qatar and India.</p>
+    <p>My work is moving from marketing websites into complex operational products, where the UX problem is density: turning large operational datasets into something a person can act on. In January 2027 I start an MSc in User Experience Design at the University of Portsmouth.</p>
+    ${steps([['Understand', 'Read context, constraints and people before drawing.'], ['Structure', 'Information architecture and flows before interface.'], ['Explore', 'Sketch many directions before committing to one.'], ['Build', 'Resolve the detail: high-fidelity UI, components, specs.'], ['Reflect', 'Judge the result against the intended experience.']])}
+    <p><strong style="color:var(--ink)">Tools:</strong> Figma, FigJam, Adobe Photoshop, Adobe Illustrator, Canva, AI-assisted development.</p>` }
+};
+const dlg = $('#dlg');
+function openCase(id) {
+  const c = CASES[id];
+  $('#dlgBody').innerHTML = `<header><div><span class="label"><b>${c.k[0]}</b> · ${c.k[1]}</span><h2 id="dlgTitle">${c.t}</h2></div><button class="close" aria-label="Close">×</button></header>${c.html}`;
+  $('.close', dlg).addEventListener('click', () => dlg.close());
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+}
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+$$('[data-case]').forEach(b => b.addEventListener('click', e => { if (b.tagName === 'A') e.preventDefault(); openCase(b.dataset.case); }));
+
+$$('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+  const v = b.dataset.copy;
+  try { await navigator.clipboard.writeText(v); toast(`Copied <span style="font-family:var(--mono)">${v}</span>`); }
+  catch { toast(`Copy this: <span style="font-family:var(--mono);user-select:all">${v}</span>`, 5000); }
+}));
+let refills = 0;
+$('#coffee').addEventListener('click', () => { const cf = $('#coffee'); cf.classList.remove('pour'); void cf.offsetWidth; cf.classList.add('pour'); sfx.pour(); refills++; if (!egg('coffee')) toast(`Refill #${refills + 1}. Still going.`, 1600); });
+const alarm = $('#alarm'), bell = $('.bell', alarm); let holdStart, holdRaf;
+function holdStep() { const p = Math.min(1, (performance.now() - holdStart) / 3000); bell.style.setProperty('--p', p); if (p >= 1) { stopHold(); sfx.alarm(); egg('sos'); return; } holdRaf = requestAnimationFrame(holdStep); }
+function stopHold() { cancelAnimationFrame(holdRaf); bell.style.setProperty('--p', 0); }
+alarm.addEventListener('pointerdown', e => { e.preventDefault(); holdStart = performance.now(); holdStep(); });
+['pointerup', 'pointerleave', 'pointercancel'].forEach(t => alarm.addEventListener(t, stopHold));
+alarm.addEventListener('keydown', e => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) { holdStart = performance.now(); holdStep(); } });
+alarm.addEventListener('keyup', stopHold);
+alarm.addEventListener('click', () => { if (!found.has('sos')) toast('Hold it for three seconds.', 1800); });
+function fallback(msg) { if (hero.classList.contains('ready')) return; $('#poster').hidden = false; $('#loading').textContent = msg; $('#hints').hidden = true; hero.classList.add('static'); }
+window.RR.fallback = fallback;
+try { const gl = document.createElement('canvas').getContext('webgl2') || document.createElement('canvas').getContext('webgl'); if (!gl) fallback('3D needs WebGL · showing a still of Fig. 01'); } catch { fallback('3D needs WebGL · showing a still of Fig. 01'); }
+setTimeout(() => fallback('3D model is taking too long · showing a still'), 20000);
+$('#sky').addEventListener('webglcontextlost', e => { e.preventDefault(); hero.classList.remove('ready'); fallback('3D paused · showing a still'); });
+})();
+</script>
+<script type="module" src="scene.js" onerror="window.RR&&RR.fallback('3D model could not load · showing a still')"></script>
+
+</body>
+</html>
