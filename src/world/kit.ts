@@ -29,35 +29,46 @@ function canvasTex(w: number, h: number, draw: (x: CanvasRenderingContext2D) => 
  * Gopuram sculpture band: rows of niches, each with a painted deity figure.
  * Madurai's gopurams are repainted every few years in bright pastel colours.
  */
-const DEITY = ['#2c6db5', '#3d8fd1', '#d8423a', '#e9a43a', '#f2d04b', '#4aa36a', '#e47aa6', '#8f5bc0', '#f4efe2', '#e86d2c'];
-const NICHE = ['#f6ead0', '#f3dfb7', '#cfe3d4', '#f1cfc4', '#d6e2f2'];
+const DEITY = ['#3d78b8', '#5b9bd0', '#c4564a', '#e2ad4c', '#ecd170', '#5a9f73', '#df8fae', '#9273bd', '#f1ece0', '#d9844c'];
+const NICHE = ['#f3e6cb', '#efdcb8', '#d3e3d4', '#efd3c6', '#d8e1ee', '#f1e9d8'];
 export function sculptureTexture(variant: number) {
   resetSeed(100 + variant * 31);
-  return canvasTex(256, 128, x => {
-    x.fillStyle = pick(NICHE); x.fillRect(0, 0, 256, 128);
-    // cornice stripes top and bottom
-    x.fillStyle = '#c9b48a'; x.fillRect(0, 0, 256, 10); x.fillRect(0, 118, 256, 10);
-    x.fillStyle = '#8b6f45'; x.fillRect(0, 10, 256, 3); x.fillRect(0, 115, 256, 3);
-    const n = 6, w = 256 / n;
+  return canvasTex(512, 256, x => {
+    const base = pick(NICHE);
+    x.fillStyle = base; x.fillRect(0, 0, 512, 256);
+    // cornice mouldings top and bottom
+    const band = (y: number, h: number, c: string) => { x.fillStyle = c; x.fillRect(0, y, 512, h); };
+    band(0, 14, '#d4be93'); band(14, 4, '#8b6f45'); band(18, 10, pick(DEITY));
+    band(228, 6, '#8b6f45'); band(234, 22, '#d4be93');
+    for (let i = 0; i < 32; i++) { x.fillStyle = 'rgba(80,55,30,.35)'; x.fillRect(i * 16 + 4, 236, 8, 16); } // dentils
+    const n = 8, w = 512 / n;
     for (let i = 0; i < n; i++) {
       const cx = i * w + w / 2;
-      // pilasters
-      x.fillStyle = pick(['#e7d7b0', '#d9c79c', '#f0e3c4']); x.fillRect(i * w, 13, 5, 102);
-      // niche arch
+      // pilasters with capitals
+      x.fillStyle = pick(['#e7d7b0', '#d9c79c', '#f0e3c4']); x.fillRect(i * w, 28, 8, 200);
+      x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(i * w + 8, 28, 2, 200);
+      // niche: arch with a shadowed inside
+      const g = x.createLinearGradient(cx - 22, 0, cx + 22, 0);
+      g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(.35, 'rgba(0,0,0,.05)'); g.addColorStop(1, 'rgba(0,0,0,.18)');
       x.fillStyle = pick(NICHE);
-      x.beginPath(); x.moveTo(cx - 15, 112); x.lineTo(cx - 15, 46); x.quadraticCurveTo(cx, 16, cx + 15, 46); x.lineTo(cx + 15, 112); x.closePath(); x.fill();
-      x.strokeStyle = 'rgba(80,50,20,.45)'; x.lineWidth = 2; x.stroke();
-      // figure: body, arms, crown, face
-      const body = pick(DEITY), dress = pick(DEITY);
-      x.fillStyle = dress; x.fillRect(cx - 9, 78, 18, 32);
-      x.fillStyle = body; x.fillRect(cx - 7, 56, 14, 24);
-      x.fillRect(cx - 15, 60, 6, 18); x.fillRect(cx + 9, 60, 6, 18);
-      if (rnd() < .5) { x.fillRect(cx - 19, 52, 5, 14); x.fillRect(cx + 14, 52, 5, 14); } // four arms
-      x.fillStyle = '#f1c48a'; x.beginPath(); x.arc(cx, 48, 7, 0, 7); x.fill();
-      x.fillStyle = '#e8b83c'; x.beginPath(); x.moveTo(cx - 7, 44); x.lineTo(cx, 30); x.lineTo(cx + 7, 44); x.fill();
+      x.beginPath(); x.moveTo(cx - 22, 222); x.lineTo(cx - 22, 90); x.quadraticCurveTo(cx, 40, cx + 22, 90); x.lineTo(cx + 22, 222); x.closePath(); x.fill();
+      x.fillStyle = g; x.fill();
+      x.strokeStyle = 'rgba(70,45,20,.5)'; x.lineWidth = 2.5; x.stroke();
+      // kudu arch ornament above the niche
+      x.strokeStyle = pick(DEITY); x.lineWidth = 4; x.beginPath(); x.arc(cx, 62, 14, Math.PI, 0); x.stroke();
+      // the figure: robe, body, arms, crown, face, with a little shading
+      const body = pick(DEITY), robe = pick(DEITY);
+      x.fillStyle = robe; x.beginPath(); x.moveTo(cx - 12, 218); x.lineTo(cx - 8, 160); x.lineTo(cx + 8, 160); x.lineTo(cx + 12, 218); x.fill();
+      x.fillStyle = body; x.fillRect(cx - 9, 118, 18, 44);
+      x.fillRect(cx - 18, 124, 7, 28); x.fillRect(cx + 11, 124, 7, 28);
+      if (rnd() < .6) { x.fillRect(cx - 22, 112, 6, 22); x.fillRect(cx + 16, 112, 6, 22); }
+      x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(cx + 3, 118, 6, 44);
+      x.fillStyle = '#e8b98a'; x.beginPath(); x.arc(cx, 108, 9, 0, 7); x.fill();
+      x.fillStyle = '#e4b43c'; x.beginPath(); x.moveTo(cx - 9, 103); x.lineTo(cx, 82); x.lineTo(cx + 9, 103); x.fill();
+      x.fillStyle = '#e4b43c'; x.fillRect(cx - 10, 160, 20, 3);
     }
-    // weathering
-    for (let i = 0; i < 400; i++) { x.fillStyle = `rgba(60,40,20,${rnd() * .06})`; x.fillRect(rnd() * 256, rnd() * 128, 2, 2); }
+    // weathering and soot streaks
+    for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(60,40,20,${rnd() * .07})`; x.fillRect(rnd() * 512, rnd() * 256, 2, 2 + rnd() * 6); }
   });
 }
 
@@ -111,13 +122,13 @@ export const M = {
   trainCream: new THREE.MeshStandardMaterial({ color: '#f0e4c6', roughness: .5 }),
   leaf: new THREE.MeshStandardMaterial({ color: '#4f8a3a', roughness: .9, flatShading: true }),
   trunk: new THREE.MeshStandardMaterial({ color: '#7a5f45', roughness: 1 }),
-  lamp: new THREE.MeshBasicMaterial({ color: '#ffc46b', transparent: true, opacity: 0, toneMapped: false }),
+  lamp: new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1.2), transparent: true, opacity: 0, toneMapped: false }),
 };
 
 export const SCULPTURE = [0, 1, 2, 3].map(v => new THREE.MeshStandardMaterial({ map: sculptureTexture(v), roughness: .85 }));
 
 /* Painted shrine colours for the miniatures on each cornice. */
-export const SHRINE_COLOURS = ['#2c6db5', '#d8423a', '#e9a43a', '#4aa36a', '#e47aa6', '#f4efe2', '#3d8fd1'].map(c => col(c));
+export const SHRINE_COLOURS = ['#4a7fb8', '#c4605a', '#dfb25a', '#5f9d77', '#de9bb5', '#efe8d8', '#6aa3d0', '#e7d7a8'].map(c => col(c));
 
 /* A golden kalasam (finial pot) made by spinning a profile. */
 const kp = [[0, 0], [.32, 0], [.36, .12], [.2, .22], [.42, .5], [.38, .7], [.16, .82], [.2, .9], [.08, 1.1], [.04, 1.45], [0, 1.6]].map(([x, y]) => new THREE.Vector2(x, y));

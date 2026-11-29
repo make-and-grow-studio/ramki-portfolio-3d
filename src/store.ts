@@ -1,5 +1,6 @@
 /* App state that the HTML interface reacts to. */
 import { create } from 'zustand';
+import type { ReactNode } from 'react';
 import type { CaseId } from './content';
 import { EGGS } from './content';
 
@@ -16,6 +17,7 @@ interface State {
   seenLayers: number[];
   eggs: string[];
   toast: { text: string; id: number } | null;
+  sheet: { key: number; node: ReactNode } | null; // phones: the stop panel shown as a bottom sheet
   start: (withSound: boolean) => void;
   setSound: (on: boolean) => void;
   setStop: (i: number) => void;
@@ -36,6 +38,7 @@ export const useStore = create<State>((set, get) => ({
   seenLayers: [0],
   eggs: load<string[]>('rk-eggs', []).filter(k => EGGS[k]),
   toast: null,
+  sheet: null,
   start: withSound => { set({ started: true, sound: withSound }); save('rk-sound', withSound); },
   setSound: on => { set({ sound: on }); save('rk-sound', on); },
   setStop: i => { if (get().stop !== i) set({ stop: i }); },

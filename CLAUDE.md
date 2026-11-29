@@ -18,14 +18,14 @@ Vite + React + TypeScript, React Three Fiber + drei, zustand. No model files: ev
 (`src/world/*`). Sound is synthesized (`src/audio/sound.ts`).
 
 ## Map
-- `src/world/layout.ts` — positions of every landmark (north = −z)
-- `src/world/gopuram.ts` — gopuram + golden vimana builders
-- `src/world/temple.ts` — Meenakshi Amman Kovil (4 outer gopurams, shrines, Golden Lotus tank)
-- `src/world/landmarks.ts` — Teppakulam, Nayakkar Mahal, Vaigai + bridges, Gandhi Museum, Junction + train, hills
-- `src/world/city.ts` — ground map, houses, trees, night lights
-- `src/world/Scene.tsx` — camera journey, time of day, place tags, thinking rings
-- `src/journey/stops.ts` — one camera stop per chapter
-- `src/ui/*` — start gate, brush reveal, chrome, chapters
+- `src/world/layout.ts` — positions of every landmark (north = −z) and `ROUTE`, Ramki's road
+- `src/journey/route.ts` — the ride: road curve, BEATS (stops with holds and time of day), scroll → distance
+- `src/world/auto.ts` — the auto-rickshaw and Ramki driving it
+- `src/world/WorldContent.tsx` — text in the world: floating words, 3D street letters, panels, billboards
+- `src/world/Scene.tsx` — chase camera, landmark focus at stops, crane for Thinking, time of day, post-processing
+- `src/world/gopuram.ts`, `temple.ts`, `landmarks.ts`, `city.ts` — the city, built in code
+- `src/ui/*` — start gate, brush reveal, menu/sound, Thinking panel, phone sheets, case dialog
+- In the browser console, `__ride.jump('nepty')` jumps to a stop (ids are in BEATS)
 
 ## Commands
 - `npm run dev` — local preview at http://localhost:5173

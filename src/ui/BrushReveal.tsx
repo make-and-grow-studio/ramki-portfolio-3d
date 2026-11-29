@@ -5,7 +5,7 @@
  * Scrolling back up paints the paper back. Reduced motion: no paper at all.
  */
 import { useEffect, useRef } from 'react';
-import { journey } from '../journey/stops';
+import { ride as journey } from '../journey/route';
 
 /* One bristle stamp: many thin streaks of varying strength, soft at the ends. */
 function makeStamp() {

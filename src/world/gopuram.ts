@@ -11,6 +11,7 @@
  */
 import * as THREE from 'three';
 import { M, SCULPTURE, SHRINE_COLOURS, kalasamGeo, pick, resetSeed } from './kit';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 export interface GopuramOpts {
   w: number;        // base width (across the passage)
@@ -37,7 +38,12 @@ function boxUV(geo: THREE.BoxGeometry, w: number, h: number, d: number, unit = 2
 }
 
 const unitBox = new THREE.BoxGeometry(1, 1, 1);
-const shrineGeo = new THREE.BoxGeometry(.34, .42, .34).translate(0, .21, 0);
+/* miniature shrine on each cornice: a little pavilion with a barrel roof and a finial */
+const shrineGeo = mergeGeometries([
+  new THREE.BoxGeometry(.34, .24, .26).translate(0, .12, 0),
+  new THREE.CylinderGeometry(.15, .15, .34, 10, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(0, .24, 0),
+  new THREE.ConeGeometry(.04, .14, 6).translate(0, .45, 0),
+].map(g => g.toNonIndexed()))!;
 const M4 = new THREE.Matrix4();
 
 export function buildGopuram(o: GopuramOpts) {

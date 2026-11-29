@@ -252,3 +252,84 @@ dialog.case::backdrop { background: rgba(25, 27, 28, .55); backdrop-filter: blur
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============================================================
+   Ride layout (v2): content standing in the 3D city
+   ============================================================ */
+html, body { overflow: hidden; height: 100%; overscroll-behavior: none; }
+.topbar { justify-content: flex-end; gap: 10px; }
+.topbar .icon-btn { background: rgba(20, 20, 22, .32); border-color: rgba(255, 255, 255, .22); color: #fff; backdrop-filter: blur(6px); }
+.topbar .icon-btn small { color: rgba(255, 255, 255, .85); }
+.topbar .burger i, .topbar .eq i { background: #fff; }
+.menu-logo { width: 110px; color: #ece8de; margin-bottom: 28px; }
+.menu-logo .logo-svg { width: 110px; color: #ece8de; }
+.menu-foot button { background: none; border: 1px solid #ece8de44; color: #ece8de; font: inherit; letter-spacing: inherit; text-transform: uppercase; padding: 6px 10px; border-radius: 3px; cursor: pointer; }
+
+.ride-bar { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; z-index: 20; background: rgba(255, 255, 255, .15); }
+.ride-bar i { display: block; height: 100%; background: var(--brand); transform-origin: left; }
+.scroll-cue span { background: rgba(20, 20, 22, .82); }
+
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* panels standing in the world (drei Html transform) */
+.wp { --t: rgba(18, 18, 20, .74); font: 400 15px/1.5 var(--body); color: #f1ece2; background: var(--t); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px; padding: 22px 24px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .6s var(--ease), transform .8s var(--ease); pointer-events: none; user-select: text; }
+.wp.on { opacity: 1; transform: none; pointer-events: auto; }
+.wp h2 { font: 800 44px/.95 var(--display); letter-spacing: -.03em; margin: 10px 0 12px; color: #fff; }
+.wp h2 em { font-style: normal; color: #ff7a45; }
+.wp h3 { font: 800 30px/1 var(--display); letter-spacing: -.02em; margin: 6px 0 8px; color: #fff; }
+.wp p { margin: 0 0 12px; color: rgba(241, 236, 226, .86); }
+.wp p strong { color: #fff; }
+.wp .lead { font: 600 19px/1.3 var(--display); color: #fff; }
+.wp .hand { font: 600 26px/1 var(--hand); color: #ff7a45; }
+.wp .lbl, .think .lbl { font: 500 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(241, 236, 226, .6); }
+.wp .lbl b, .think .lbl b { color: #ff7a45; font-weight: 500; }
+.wp .acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.btn.light { color: #f1ece2; border-color: rgba(255, 255, 255, .3); }
+.btn.light:hover { border-color: #fff; }
+.wp .tick { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 4px; font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(241, 236, 226, .7); }
+.wp .tick li::before { content: "• "; color: #ff7a45; }
+
+/* billboards */
+.bb { display: grid; gap: 0; }
+.wp .bb > img { width: calc(100% + 48px); margin: -22px -24px 14px; max-width: none; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 6px 6px 0 0; }
+.bb-phones { display: flex; gap: 8px; margin-bottom: 14px; }
+.bb-phones img { width: 25%; border-radius: 10px; border: 3px solid #0d0d0e; background: #fff; }
+.bb-nda { display: grid; gap: 4px; padding: 14px; margin-bottom: 12px; border-radius: 4px; background: repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 8px, rgba(255,255,255,.02) 8px 16px); border: 1px dashed rgba(255, 255, 255, .25); }
+.bb-nda span { font: 500 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #ff7a45; }
+.bb-nda b { font: 800 24px/1 var(--display); color: #fff; }
+.bb-nda small { font: 400 11px var(--mono); color: rgba(241, 236, 226, .6); }
+
+/* contact panel */
+.wp .desk { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 14px; }
+.wp .desk > * { display: grid; gap: 2px; text-align: left; padding: 10px 12px; border-radius: 4px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: #f1ece2; text-decoration: none; cursor: pointer; font: inherit; }
+.wp .desk small { font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #ff7a45; }
+.wp .desk b { font: 700 15px/1.2 var(--display); color: #fff; }
+.wp .desk .sos { background: linear-gradient(90deg, rgba(228, 85, 28, .55) calc(var(--p, 0) * 100%), rgba(255, 255, 255, .06) 0); }
+.wp dl { margin: 0; }
+.wp dl div { display: grid; grid-template-columns: 78px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.wp dt { font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(241, 236, 226, .6); }
+.wp dd { margin: 0; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+.wp dd a { color: #fff; }
+
+/* thinking overlay (screen space, while the camera hangs above the temple) */
+.think { position: fixed; right: var(--gutter); top: 50%; z-index: 15; width: min(460px, calc(100vw - 32px)); transform: translate(30px, -50%); opacity: 0; pointer-events: none; transition: opacity .6s var(--ease), transform .8s var(--ease); background: rgba(18, 18, 20, .76); backdrop-filter: blur(12px); color: #f1ece2; border: 1px solid rgba(255, 255, 255, .14); border-radius: 6px; padding: 24px; }
+.think.on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
+.think h2 { font: 800 34px/1 var(--display); letter-spacing: -.03em; margin: 10px 0 14px; color: #fff; }
+.think .dim { color: rgba(241, 236, 226, .45); }
+.think .layers button { background: rgba(255, 255, 255, .06); color: #f1ece2; border-color: rgba(255, 255, 255, .22); }
+.think .layers button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: #fff; }
+.think h3 { font: 800 26px/1 var(--display); margin: 8px 0; color: #fff; }
+.think p { color: rgba(241, 236, 226, .86); margin: 0 0 12px; }
+.think .where { display: flex; gap: 6px; flex-wrap: wrap; }
+.think .where span { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 4px 8px; border-radius: 3px; border: 1px solid rgba(255, 255, 255, .2); }
+@media (max-width: 760px) {
+  .think { top: auto; bottom: 14px; right: 12px; left: 12px; width: auto; transform: translateY(30px); max-height: 52vh; overflow: auto; padding: 18px; }
+  .think.on { transform: none; }
+  .think h2 { font-size: 26px; }
+}
+
+/* phones: stop panels as a bottom sheet */
+.wp-sheet { position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 15; display: flex; justify-content: center; pointer-events: none; }
+@media (min-width: 760px) { .wp-sheet { display: none; } }
+.wp-sheet .wp { width: 100%; max-width: 520px; max-height: 58vh; overflow: auto; padding: 18px; }
+.wp-sheet .wp h2 { font-size: 34px; }

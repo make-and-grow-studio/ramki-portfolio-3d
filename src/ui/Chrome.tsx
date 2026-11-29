@@ -1,8 +1,7 @@
-/* Interface around the 3D world: start gate, top bar, menu, title block, toast, case dialog. */
+/* Interface around the 3D ride: start gate, scroll cue, menu + sound (top right), toast, case dialog. */
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { CASES, EGGS, PERSON } from '../content';
-import { STOPS } from '../journey/stops';
 import { setSoundOn, sfx } from '../audio/sound';
 
 /* ---------- logo: the "ramki" wordmark from the previous site ---------- */
@@ -53,44 +52,42 @@ export function ScrollCue({ visible }: { visible: boolean }) {
   return <div className={`scroll-cue ${visible ? 'on' : ''}`} aria-hidden="true"><span>Scroll</span><i /></div>;
 }
 
-/* ---------- top bar ---------- */
-export function TopBar({ goTo }: { goTo: (i: number) => void }) {
-  const { sound, setSound, menu, setMenu, eggs, say } = useStore();
-  const total = Object.keys(EGGS).length;
+/* ---------- top right: menu and sound, nothing else (as on the reference) ---------- */
+export function TopBar() {
+  const { sound, setSound, menu, setMenu } = useStore();
   const toggleSound = () => { setSound(!sound); setSoundOn(!sound); };
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key.toLowerCase() === 'm' && !(e.target as HTMLElement).closest('input,textarea')) toggleSound(); if (e.key === 'Escape') setMenu(false); };
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   });
-  const hint = () => { const left = Object.keys(EGGS).filter(k => !eggs.includes(k)); say(left.length ? `${eggs.length}/${total} · Hint: ${EGGS[left[0]][1]}.` : `${total}/${total} · All found. Thank you for playing.`); };
   return (
     <header className="topbar">
-      <button className="logo" onClick={() => goTo(0)} aria-label="Ramki — back to the start"><Logo /><span>UX</span></button>
-      <div className="tb-right">
-        <button className="chip-btn" onClick={hint} title="Hidden details in the city">Secrets {eggs.length}/{total}</button>
-        <button className="icon-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Menu">
-          <span className={`burger ${menu ? 'x' : ''}`}><i /><i /><i /></span><small>menu</small>
-        </button>
-        <button className="icon-btn" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Mute sound' : 'Turn sound on'}>
-          <span className={`eq ${sound ? 'on' : ''}`}><i /><i /><i /><i /></span><small>sound</small>
-        </button>
-      </div>
+      <button className="icon-btn" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Menu">
+        <span className={`burger ${menu ? 'x' : ''}`}><i /><i /><i /></span><small>menu</small>
+      </button>
+      <button className="icon-btn" onClick={toggleSound} aria-pressed={sound} aria-label={sound ? 'Mute sound' : 'Turn sound on'}>
+        <span className={`eq ${sound ? 'on' : ''}`}><i /><i /><i /><i /></span><small>sound</small>
+      </button>
     </header>
   );
 }
 
-/* ---------- full-screen menu ---------- */
-const MENU: [string, string, number][] = [
-  ['Madurai', 'Hello', 0], ['Work', 'Twelve projects across the city', 2], ['Thinking', 'Six rings, six streets', 8], ['About', 'The notebook', -1], ['Contact', "Let's talk", 9],
+/* ---------- full-screen menu: jump the auto-rickshaw to a stop ---------- */
+const MENU: [string, string, string][] = [
+  ['Madurai', 'Back to the Vaigai', 'start'], ['About', 'At the North gopuram', 'about'], ['Work', 'Twelve projects across the city', 'work'],
+  ['Thinking', 'Six rings, six streets', 'thinking'], ['Contact', "Let's talk", 'contact'],
 ];
-export function Menu({ goTo }: { goTo: (i: number) => void }) {
-  const { menu, setMenu, setCase } = useStore();
+export function Menu({ goTo }: { goTo: (id: string) => void }) {
+  const { menu, setMenu, eggs, say } = useStore();
+  const total = Object.keys(EGGS).length;
+  const hint = () => { const left = Object.keys(EGGS).filter(k => !eggs.includes(k)); say(left.length ? `${eggs.length}/${total} · Hint: ${EGGS[left[0]][1]}.` : `${total}/${total} · All found. Thank you for playing.`); };
   return (
     <nav className={`menu ${menu ? 'open' : ''}`} aria-hidden={!menu} aria-label="Main">
+      <div className="menu-logo"><Logo /></div>
       <ol>
-        {MENU.map(([t, s, i], k) => (
+        {MENU.map(([t, s, id], k) => (
           <li key={t} style={{ transitionDelay: `${menu ? 80 + k * 60 : 0}ms` }}>
-            <button tabIndex={menu ? 0 : -1} onClick={() => { setMenu(false); if (i < 0) setCase('about'); else goTo(i); sfx.tick(); }}>
+            <button tabIndex={menu ? 0 : -1} onClick={() => { setMenu(false); goTo(id); sfx.tick(); }}>
               <span className="n">0{k + 1}</span><b>{t}</b><em>{s}</em>
             </button>
           </li>
@@ -98,27 +95,10 @@ export function Menu({ goTo }: { goTo: (i: number) => void }) {
       </ol>
       <div className="menu-foot">
         <span>{PERSON.status}</span>
-        <a href={`mailto:${PERSON.email}`} tabIndex={menu ? 0 : -1}>{PERSON.email}</a>
+        <span>{PERSON.email}</span>
+        <button tabIndex={menu ? 0 : -1} onClick={hint}>Secrets {eggs.length}/{total}</button>
       </div>
     </nav>
-  );
-}
-
-/* ---------- title block, bottom left (drawing-sheet style, as on the previous site) ---------- */
-export function TitleBlock({ progress }: { progress: number }) {
-  const stop = useStore(s => s.stop);
-  const [clock, setClock] = useState('');
-  useEffect(() => {
-    const f = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Kolkata' });
-    const t = () => setClock(f.format(new Date()) + ' IST'); t(); const id = setInterval(t, 10000); return () => clearInterval(id);
-  }, []);
-  return (
-    <div className="titleblock" aria-hidden="true">
-      <span>Sheet</span><b>{STOPS[stop].sheet}</b>
-      <span>Plot</span><b>{Math.round(progress * 100)}%</b>
-      <span>Live</span><b>{clock}</b>
-      <i style={{ transform: `scaleX(${progress})` }} />
-    </div>
   );
 }
 
