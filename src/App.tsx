@@ -73,7 +73,7 @@ export default function App() {
 
   // handy for testing in the browser console: __ride.jump('about')
   (window as any).__ride = { ride, pAtBeat, jump: (id: string, at = .55) => { ride.target = ride.p = pAtBeat(id, at); ride.snap = true; } };
-  const goTo = (id: string) => { ride.target = id === 'start' ? 0 : pAtBeat(id, .55); };
+  const goTo = (id: string) => { ride.target = ride.p = id === 'start' ? 0 : pAtBeat(id, .55); ride.snap = true; }; // menu: jump straight there
   return (
     <>
       <div className="stage" role="img" aria-label="A ride through Madurai in an auto-rickshaw: over the Vaigai to the Meenakshi Amman temple and its four gopurams, past the Vandiyur Mariamman Teppakulam and Thirumalai Nayakkar Mahal, over the railway to Thiruparankundram at night.">
