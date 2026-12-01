@@ -1,6 +1,6 @@
 /*
  * The page: a full-screen 3D ride. Like the reference, scrolling does not move a page;
- * it drives the auto-rickshaw forward and back along the road (mouse wheel, trackpad,
+ * it rides the motorcycle forward and back along the road (mouse wheel, trackpad,
  * touch drag, arrow keys, space). All content stands in the city (world/WorldContent.tsx).
  */
 import { Suspense, useEffect, useRef, useState } from 'react';
@@ -76,7 +76,7 @@ export default function App() {
   const goTo = (id: string) => { ride.target = ride.p = id === 'start' ? 0 : pAtBeat(id, .55); ride.snap = true; }; // menu: jump straight there
   return (
     <>
-      <div className="stage" role="img" aria-label="A ride through Madurai in an auto-rickshaw: over the Vaigai to the Meenakshi Amman temple and its four gopurams, past the Vandiyur Mariamman Teppakulam and Thirumalai Nayakkar Mahal, over the railway to Thiruparankundram at night.">
+      <div className="stage" role="img" aria-label="A motorcycle ride through Portsmouth: along the Southsea seafront past Clarence Pier, Old Portsmouth and the Round Tower, Gunwharf Quays under the Spinnaker Tower, HMS Warrior and HMS Victory in the Historic Dockyard, Guildhall Square, and the University at night.">
         <Canvas shadows flat dpr={dpr} camera={{ fov: 46, near: .5, far: 4000 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
           {/* if the frame rate drops, render at a lower resolution rather than stutter */}
           <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} flipflops={3} onFallback={() => setDpr(1)} />

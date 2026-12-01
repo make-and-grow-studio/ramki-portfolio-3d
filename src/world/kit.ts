@@ -1,8 +1,10 @@
 /*
- * Shared building kit: seeded random numbers, painted canvas textures and materials.
- * Everything in the world is generated in code, so there are no model files to load.
+ * Shared building kit for Portsmouth: seeded random numbers, painted canvas textures, materials,
+ * small mesh helpers, and `mergeStatic`, which fuses everything that never moves into a few big
+ * meshes so the city draws in a handful of calls (the key to a smooth frame rate).
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 /* ---------- seeded random, so the city looks the same on every visit ---------- */
 let seed = 1337;
@@ -10,140 +12,175 @@ export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 export const rr = (a: number, b: number) => a + (b - a) * rnd();
 export const pick = <T,>(arr: T[]) => arr[Math.floor(rnd() * arr.length)];
 export const resetSeed = (s: number) => { seed = s; };
-
 export const col = (h: string | number) => new THREE.Color(h);
 
-/* ---------- canvas texture helper ---------- */
-function canvasTex(w: number, h: number, draw: (x: CanvasRenderingContext2D) => void, repeat = true) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
+/* ---------- canvas textures ---------- */
+export function canvasTex(w: number, h: number, draw: (x: CanvasRenderingContext2D) => void) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d')!);
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;
 }
+const noise = (x: CanvasRenderingContext2D, w: number, h: number, n: number, a: number) => {
+  for (let i = 0; i < n; i++) { const g = rnd() < .5 ? 0 : 255; x.fillStyle = `rgba(${g},${g},${g},${rnd() * a})`; x.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 3, 1 + rnd() * 3); }
+};
 
-/*
- * Gopuram sculpture band: rows of niches, each with a painted deity figure.
- * Madurai's gopurams are repainted every few years in bright pastel colours.
- */
-const DEITY = ['#3d78b8', '#5b9bd0', '#c4564a', '#e2ad4c', '#ecd170', '#5a9f73', '#df8fae', '#9273bd', '#f1ece0', '#d9844c'];
-const NICHE = ['#f3e6cb', '#efdcb8', '#d3e3d4', '#efd3c6', '#d8e1ee', '#f1e9d8'];
-export function sculptureTexture(variant: number) {
-  resetSeed(100 + variant * 31);
-  return canvasTex(512, 256, x => {
-    const base = pick(NICHE);
-    x.fillStyle = base; x.fillRect(0, 0, 512, 256);
-    // cornice mouldings top and bottom
-    const band = (y: number, h: number, c: string) => { x.fillStyle = c; x.fillRect(0, y, 512, h); };
-    band(0, 14, '#d4be93'); band(14, 4, '#8b6f45'); band(18, 10, pick(DEITY));
-    band(228, 6, '#8b6f45'); band(234, 22, '#d4be93');
-    for (let i = 0; i < 32; i++) { x.fillStyle = 'rgba(80,55,30,.35)'; x.fillRect(i * 16 + 4, 236, 8, 16); } // dentils
-    const n = 8, w = 512 / n;
-    for (let i = 0; i < n; i++) {
-      const cx = i * w + w / 2;
-      // pilasters with capitals
-      x.fillStyle = pick(['#e7d7b0', '#d9c79c', '#f0e3c4']); x.fillRect(i * w, 28, 8, 200);
-      x.fillStyle = 'rgba(0,0,0,.15)'; x.fillRect(i * w + 8, 28, 2, 200);
-      // niche: arch with a shadowed inside
-      const g = x.createLinearGradient(cx - 22, 0, cx + 22, 0);
-      g.addColorStop(0, 'rgba(0,0,0,.28)'); g.addColorStop(.35, 'rgba(0,0,0,.05)'); g.addColorStop(1, 'rgba(0,0,0,.18)');
-      x.fillStyle = pick(NICHE);
-      x.beginPath(); x.moveTo(cx - 22, 222); x.lineTo(cx - 22, 90); x.quadraticCurveTo(cx, 40, cx + 22, 90); x.lineTo(cx + 22, 222); x.closePath(); x.fill();
-      x.fillStyle = g; x.fill();
-      x.strokeStyle = 'rgba(70,45,20,.5)'; x.lineWidth = 2.5; x.stroke();
-      // kudu arch ornament above the niche
-      x.strokeStyle = pick(DEITY); x.lineWidth = 4; x.beginPath(); x.arc(cx, 62, 14, Math.PI, 0); x.stroke();
-      // the figure: robe, body, arms, crown, face, with a little shading
-      const body = pick(DEITY), robe = pick(DEITY);
-      x.fillStyle = robe; x.beginPath(); x.moveTo(cx - 12, 218); x.lineTo(cx - 8, 160); x.lineTo(cx + 8, 160); x.lineTo(cx + 12, 218); x.fill();
-      x.fillStyle = body; x.fillRect(cx - 9, 118, 18, 44);
-      x.fillRect(cx - 18, 124, 7, 28); x.fillRect(cx + 11, 124, 7, 28);
-      if (rnd() < .6) { x.fillRect(cx - 22, 112, 6, 22); x.fillRect(cx + 16, 112, 6, 22); }
-      x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(cx + 3, 118, 6, 44);
-      x.fillStyle = '#e8b98a'; x.beginPath(); x.arc(cx, 108, 9, 0, 7); x.fill();
-      x.fillStyle = '#e4b43c'; x.beginPath(); x.moveTo(cx - 9, 103); x.lineTo(cx, 82); x.lineTo(cx + 9, 103); x.fill();
-      x.fillStyle = '#e4b43c'; x.fillRect(cx - 10, 160, 20, 3);
-    }
-    // weathering and soot streaks
-    for (let i = 0; i < 1400; i++) { x.fillStyle = `rgba(60,40,20,${rnd() * .07})`; x.fillRect(rnd() * 512, rnd() * 256, 2, 2 + rnd() * 6); }
+/* red Victorian brick with pale mortar */
+export const brickTexture = (base = '#9c4a35') => canvasTex(256, 256, x => {
+  resetSeed(11);
+  x.fillStyle = '#c9bba4'; x.fillRect(0, 0, 256, 256);
+  const bw = 32, bh = 11;
+  for (let row = 0; row < 256 / bh + 1; row++) for (let c = -1; c < 256 / bw + 1; c++) {
+    const off = row % 2 ? bw / 2 : 0;
+    const k = rr(-.12, .12); const b = new THREE.Color(base).offsetHSL(rr(-.02, .02), 0, k);
+    x.fillStyle = `#${b.getHexString()}`; x.fillRect(c * bw + off + 1, row * bh + 1, bw - 2, bh - 2);
+  }
+  noise(x, 256, 256, 3000, .08);
+});
+
+/* pale Portland stone, laid in courses (Guildhall, cathedral, forts) */
+export const stoneTexture = (base = '#d9d2c2') => canvasTex(256, 256, x => {
+  resetSeed(12);
+  x.fillStyle = base; x.fillRect(0, 0, 256, 256);
+  x.strokeStyle = 'rgba(80,70,55,.22)'; x.lineWidth = 1.5;
+  for (let y = 0; y < 256; y += 32) {
+    x.beginPath(); x.moveTo(0, y); x.lineTo(256, y); x.stroke();
+    for (let c = 0; c < 4; c++) { const cx = c * 64 + (y / 32 % 2 ? 32 : 0); x.beginPath(); x.moveTo(cx, y); x.lineTo(cx, y + 32); x.stroke(); }
+  }
+  for (let i = 0; i < 60; i++) { x.fillStyle = `rgba(60,55,45,${rnd() * .08})`; x.fillRect(rnd() * 256, rnd() * 256, 2 + rnd() * 30, 30 + rnd() * 80); } // weathering streaks
+  noise(x, 256, 256, 2500, .06);
+});
+
+/* grey slate roof tiles */
+export const slateTexture = () => canvasTex(128, 128, x => {
+  resetSeed(13);
+  x.fillStyle = '#4c5257'; x.fillRect(0, 0, 128, 128);
+  for (let y = 0; y < 128; y += 8) for (let c = 0; c < 8; c++) {
+    const g = 70 + rnd() * 25; x.fillStyle = `rgb(${g},${g + 4},${g + 8})`;
+    x.fillRect(c * 16 + (y / 8 % 2 ? 8 : 0), y, 15, 7);
+  }
+});
+
+/* terraced-house front: bay window downstairs, sash windows upstairs, front door, one bay wide.
+   Drawn white-ish where paint goes, so each house's instance colour tints render vs brick. */
+export function terraceTexture() {
+  return canvasTex(256, 384, x => {
+    resetSeed(21);
+    // brick base (tinted per house, so keep it mid-tone)
+    x.fillStyle = '#c8b6a6'; x.fillRect(0, 0, 256, 384);
+    for (let y = 0; y < 384; y += 6) for (let c = 0; c < 9; c++) { x.fillStyle = `rgba(80,40,30,${.1 + rnd() * .12})`; x.fillRect(c * 30 + (y / 6 % 2 ? 15 : 0), y, 28, 5); }
+    const win = (wx: number, wy: number, w: number, h: number) => {
+      x.fillStyle = '#f2efe8'; x.fillRect(wx - 5, wy - 5, w + 10, h + 10);         // painted stone surround
+      x.fillStyle = '#2a3238'; x.fillRect(wx, wy, w, h);                             // glass
+      x.fillStyle = 'rgba(160,190,210,.25)'; x.fillRect(wx, wy, w, h * .45);           // sky reflection
+      x.fillStyle = '#f2efe8'; x.fillRect(wx, wy + h / 2 - 2, w, 4); x.fillRect(wx + w / 2 - 2, wy, 4, h); // sash bars
+    };
+    // upstairs: two sash windows
+    win(40, 50, 64, 96); win(152, 50, 64, 96);
+    x.fillStyle = '#e9e4da'; x.fillRect(0, 178, 256, 10); // string course
+    // ground floor: bay window and front door
+    x.fillStyle = '#efebe3'; x.fillRect(16, 210, 140, 160);
+    win(26, 222, 36, 120); win(70, 222, 36, 120); win(114, 222, 32, 120);
+    x.fillStyle = pick(['#1f3b5a', '#7a1f24', '#1e4a35', '#222']); x.fillRect(180, 236, 52, 134); // front door
+    x.fillStyle = '#f2efe8'; x.fillRect(176, 226, 60, 10);
+    x.fillStyle = '#c9b25a'; x.fillRect(222, 300, 5, 5);
+    // parapet / gutter shadow
+    x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, 256, 8);
   });
 }
 
-/* Granite plinth: big blocks with vertical pilaster lines. */
-export const graniteTexture = () => canvasTex(128, 128, x => {
-  resetSeed(9);
-  x.fillStyle = '#8d8478'; x.fillRect(0, 0, 128, 128);
-  for (let i = 0; i < 900; i++) { const g = 100 + rnd() * 60; x.fillStyle = `rgba(${g},${g - 6},${g - 14},.35)`; x.fillRect(rnd() * 128, rnd() * 128, 2, 2); }
-  x.strokeStyle = 'rgba(40,34,28,.45)'; x.lineWidth = 2;
-  for (let i = 0; i < 4; i++) { x.beginPath(); x.moveTo(i * 32 + 4, 0); x.lineTo(i * 32 + 4, 128); x.stroke(); }
-  x.strokeStyle = 'rgba(40,34,28,.3)';
-  [30, 64, 98].forEach(y => { x.beginPath(); x.moveTo(0, y); x.lineTo(128, y); x.stroke(); });
-});
-
-/* Facade of arches (palace and museum walls). */
-export const archTexture = (wall: string, dark: string) => canvasTex(128, 128, x => {
-  x.fillStyle = wall; x.fillRect(0, 0, 128, 128);
-  x.fillStyle = dark;
-  for (let i = 0; i < 2; i++) {
-    const cx = 32 + i * 64;
-    x.beginPath(); x.moveTo(cx - 20, 124); x.lineTo(cx - 20, 58); x.arc(cx, 58, 20, Math.PI, 0); x.lineTo(cx + 20, 124); x.fill();
-  }
-  x.fillStyle = 'rgba(0,0,0,.12)'; x.fillRect(0, 0, 128, 8);
-});
-
-/* Station brick (Madurai Junction is painted a deep red). */
-export const stationTexture = () => canvasTex(128, 128, x => {
-  x.fillStyle = '#a8432f'; x.fillRect(0, 0, 128, 128);
-  x.fillStyle = '#f0e2c8';
-  for (let i = 0; i < 4; i++) { x.fillRect(i * 32 + 9, 30, 14, 34); x.fillRect(i * 32 + 9, 84, 14, 30); }
-  x.fillStyle = '#f0e2c8'; x.fillRect(0, 0, 128, 6); x.fillRect(0, 72, 128, 4);
+/* glass curtain wall (Gunwharf, the university) */
+export const glassTexture = () => canvasTex(128, 128, x => {
+  x.fillStyle = '#5f7b8c'; x.fillRect(0, 0, 128, 128);
+  const g = x.createLinearGradient(0, 0, 128, 128); g.addColorStop(0, 'rgba(255,255,255,.25)'); g.addColorStop(1, 'rgba(0,0,0,.1)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  x.fillStyle = '#d7dde0'; for (let i = 0; i <= 4; i++) { x.fillRect(i * 32 - 1, 0, 3, 128); x.fillRect(0, i * 32 - 1, 128, 3); }
 });
 
 /* ---------- materials ---------- */
+const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ roughness: .85, ...o });
 export const M = {
-  granite: new THREE.MeshStandardMaterial({ map: graniteTexture(), roughness: .95 }),
-  stone: new THREE.MeshStandardMaterial({ color: '#b8ab95', roughness: .95 }),
-  stoneDark: new THREE.MeshStandardMaterial({ color: '#7d7466', roughness: 1 }),
-  roofLight: new THREE.MeshStandardMaterial({ color: '#d9d2c3', roughness: .9 }),
-  gold: new THREE.MeshStandardMaterial({ color: '#e2b23c', metalness: .9, roughness: .28, emissive: '#5a3a00', emissiveIntensity: .25 }),
-  white: new THREE.MeshStandardMaterial({ color: '#f3ede1', roughness: .8 }),
-  cream: new THREE.MeshStandardMaterial({ color: '#ecdcb9', roughness: .85 }),
-  ochre: new THREE.MeshStandardMaterial({ color: '#c98a3d', roughness: .8 }),
-  doorway: new THREE.MeshStandardMaterial({ color: '#1d1713', roughness: 1 }),
-  water: new THREE.MeshStandardMaterial({ color: '#3f7d86', roughness: .08, metalness: .25, transparent: true, opacity: .92 }),
-  lawn: new THREE.MeshStandardMaterial({ color: '#6f9a4c', roughness: 1 }),
-  sand: new THREE.MeshStandardMaterial({ color: '#d6c39a', roughness: 1 }),
-  rock: new THREE.MeshStandardMaterial({ color: '#8b7d6c', roughness: 1, flatShading: true }),
-  rail: new THREE.MeshStandardMaterial({ color: '#4a4540', roughness: .6, metalness: .5 }),
-  trainBlue: new THREE.MeshStandardMaterial({ color: '#2f62a8', roughness: .45 }),
-  trainCream: new THREE.MeshStandardMaterial({ color: '#f0e4c6', roughness: .5 }),
-  leaf: new THREE.MeshStandardMaterial({ color: '#4f8a3a', roughness: .9, flatShading: true }),
-  trunk: new THREE.MeshStandardMaterial({ color: '#7a5f45', roughness: 1 }),
-  lamp: new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1.2), transparent: true, opacity: 0, toneMapped: false }),
+  brick: std({ map: brickTexture() }),
+  darkBrick: std({ map: brickTexture('#6e3a2c') }),
+  stone: std({ map: stoneTexture() }),
+  flint: std({ map: stoneTexture('#a9a296'), roughness: .95 }),
+  slate: std({ map: slateTexture() }),
+  white: std({ color: '#f1eee7' }),
+  cream: std({ color: '#e6dcc6' }),
+  paint: std({ color: '#efe9dd', roughness: .7 }),
+  black: std({ color: '#1c1d1f', roughness: .6 }),
+  hull: std({ color: '#141516', roughness: .5 }),
+  ochre: std({ color: '#c99a3a', roughness: .6 }),
+  wood: std({ color: '#6b4a2f' }),
+  rope: std({ color: '#3b2f25' }),
+  sail: std({ color: '#efe8d6', side: THREE.DoubleSide }),
+  red: std({ color: '#a8322b', roughness: .6 }),
+  steel: std({ color: '#cfd6db', roughness: .25, metalness: .8 }),
+  tower: std({ color: '#f4f6f7', roughness: .35, metalness: .3 }),
+  glass: std({ map: glassTexture(), roughness: .15, metalness: .4 }),
+  copper: std({ color: '#5f9c8a', roughness: .7 }),      // weathered copper (cathedral cupola)
+  gold: std({ color: '#d8b24a', roughness: .3, metalness: .9 }),
+  lawn: std({ color: '#6f9a4c', roughness: 1 }),
+  pebbles: std({ color: '#b8ab95', roughness: 1 }),
+  asphalt: std({ color: '#4d4f52', roughness: .95 }),
+  paving: std({ color: '#b9b2a6', roughness: .95 }),
+  leaf: std({ color: '#4f7d3a', roughness: .9 }),
+  trunk: std({ color: '#5d4634', roughness: 1 }),
+  lamp: new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3.4, 1.6), transparent: true, opacity: 0, toneMapped: false }),
 };
 
-/* Photo textures made in Google Flow (public/img/tex). They load in the background (a second or two). */
-const loader = new THREE.TextureLoader();
-export function photoTexture(url: string, mirror = false) {
-  const t = loader.load(url, tex => { tex.needsUpdate = true; });
-  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  t.wrapS = mirror ? THREE.MirroredRepeatWrapping : THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
-  return t;
+/* ---------- mesh helpers ---------- */
+export const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => {
+  const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m;
+};
+export const box = (w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0) =>
+  mesh(new THREE.BoxGeometry(w, h, d), mat, x, y + h / 2, z);
+/* box with UVs scaled to world size, so brick/stone textures keep the same scale on any size */
+export function texBox(w: number, h: number, d: number, mat: THREE.Material, x = 0, y = 0, z = 0, unit = 4) {
+  const g = new THREE.BoxGeometry(w, h, d);
+  const uv = g.attributes.uv as THREE.BufferAttribute;
+  const fw = [d, d, w, w, w, w], fh = [h, h, d, d, h, h];
+  for (let f = 0; f < 6; f++) for (let v = 0; v < 4; v++) { const i = f * 4 + v; uv.setXY(i, uv.getX(i) * fw[f] / unit, uv.getY(i) * fh[f] / unit); }
+  return mesh(g, mat, x, y + h / 2, z);
 }
-/* Gopuram tiers: the Flow sculpture band, shifted along for each variant so neighbouring tiers differ. */
-export const SCULPTURE = [0, 1, 2, 3].map(v => {
-  const t = photoTexture('img/tex/gopuram-tier.webp', true);
-  t.offset.x = v * .37;
-  return new THREE.MeshStandardMaterial({ map: t, roughness: .85 });
-});
-export const CROWN = new THREE.MeshStandardMaterial({ map: photoTexture('img/tex/gopuram-crown.webp', true), roughness: .85 });
+/* gable roof (triangular prism) along x */
+export function gableRoof(w: number, d: number, h: number, mat: THREE.Material) {
+  const s = new THREE.Shape(); s.moveTo(-d / 2, 0); s.lineTo(0, h); s.lineTo(d / 2, 0); s.closePath();
+  const g = new THREE.ExtrudeGeometry(s, { depth: w, bevelEnabled: false }); g.translate(0, 0, -w / 2); g.rotateY(Math.PI / 2);
+  return g;
+}
 
-/* Painted shrine colours for the miniatures on each cornice. */
-export const SHRINE_COLOURS = ['#4a7fb8', '#c4605a', '#dfb25a', '#5f9d77', '#de9bb5', '#efe8d8', '#6aa3d0', '#e7d7a8'].map(c => col(c));
-
-/* A golden kalasam (finial pot) made by spinning a profile. */
-const kp = [[0, 0], [.32, 0], [.36, .12], [.2, .22], [.42, .5], [.38, .7], [.16, .82], [.2, .9], [.08, 1.1], [.04, 1.45], [0, 1.6]].map(([x, y]) => new THREE.Vector2(x, y));
-export const kalasamGeo = new THREE.LatheGeometry(kp, 10);
+/*
+ * Fuse every plain mesh under `root` into one mesh per material (with world transforms baked in).
+ * Instanced meshes, points and anything marked userData.keep stay as they are.
+ */
+export function mergeStatic(root: THREE.Object3D) {
+  root.updateMatrixWorld(true);
+  const byMat = new Map<THREE.Material, THREE.BufferGeometry[]>();
+  const drop: THREE.Object3D[] = [];
+  root.traverse(o => {
+    const m = o as THREE.Mesh;
+    if (!m.isMesh || (m as any).isInstancedMesh || Array.isArray(m.material) || o.userData.keep) return;
+    let parentKept = false; o.traverseAncestors(a => { if (a.userData.keep) parentKept = true; });
+    if (parentKept) return;
+    let g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+    g.applyMatrix4(m.matrixWorld);
+    g.groups = [];
+    const list = byMat.get(m.material as THREE.Material) ?? [];
+    list.push(g); byMat.set(m.material as THREE.Material, list);
+    drop.push(o);
+  });
+  drop.forEach(o => o.parent?.remove(o));
+  const out = new THREE.Group();
+  byMat.forEach((geos, mat) => {
+    const merged = mergeGeometries(geos);
+    if (!merged) return;
+    const m = new THREE.Mesh(merged, mat); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false;
+    out.add(m);
+  });
+  return out;
+}

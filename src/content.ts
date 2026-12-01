@@ -25,6 +25,7 @@ export const HERO = {
     ' for clients in the UK, Australia, Qatar and India, and I build what I design.',
   ],
   note: "psst… that's Madurai, where I'm from",
+  city: 'This is Portsmouth, where my MSc in UX Design starts in January 2027.',
 };
 
 export const TICKER = [
@@ -231,8 +232,6 @@ export const CONTACT = {
 export const FOOTER = ['© 2026 Ramakrishnan R · Est. Coimbatore', 'Set in Archivo, Instrument Sans & JetBrains Mono · Made with filter coffee'];
 
 export const EGGS: Record<string, [string, string]> = {
-  train: ['Whistle! The blue-and-cream express pulling out of Madurai Junction.', 'click the train'],
-  temple: ['Lamps lit at the Meenakshi Amman temple. I was born in Madurai, in its shadow.', 'visit the hill temple after dark'],
   rings: ['Explored all six rings, from interface to validation.', 'explore every ring'],
   coffee: ['Filter coffee refilled. Most of this site ran on it.', "there's coffee on the desk"],
   sos: ["Held the alarm. Nepty's SOS works the same way: hold to trigger.", 'something on the desk wants to be held'],

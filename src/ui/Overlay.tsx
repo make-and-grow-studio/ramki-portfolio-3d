@@ -5,13 +5,11 @@
  *    search engines (the 3D ride itself is not readable by them)
  */
 import { CASES, CONTACT, HERO, PERSON, PROJECTS, THINKING, WORK } from '../content';
-import { STREETS } from '../world/layout';
 import { BEATS } from '../journey/route';
 import { useStore } from '../store';
 import { useEffect, useState, type ReactNode } from 'react';
 import { sfx } from '../audio/sound';
 
-const RING_NAMES = ['Temple walls', ...STREETS.map(s => s.name)];
 
 export function ThinkingPanel() {
   const { stop, layer, setLayer } = useStore();
@@ -25,7 +23,7 @@ export function ThinkingPanel() {
       <div className="layers" role="group" aria-label="Choose a layer">
         {THINKING.layers.map((l, i) => <button key={l.id} tabIndex={on ? 0 : -1} aria-pressed={i === layer} onClick={() => { setLayer(i); sfx.tick(); }}>{cap(l.id)}</button>)}
       </div>
-      <span className="lbl">Layer {layer + 1} of 6 · on the map: {RING_NAMES[layer]}</span>
+      <span className="lbl">Layer {layer + 1} of 6 · ring {layer + 1} round the Spinnaker Tower</span>
       <h3>{cap(L.id)}</h3>
       <p>{L.text}</p>
       <div className="where">{L.where.map(w => <span key={w}>{w}</span>)}</div>

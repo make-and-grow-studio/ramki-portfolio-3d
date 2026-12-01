@@ -4,7 +4,7 @@
  *   StreetLetters  — big extruded 3D letters standing on the street (ABOUT, WORK, THINKING, CONTACT)
  *   WorldPanel     — a dark glass panel standing in the scene, with real HTML text and buttons
  *   Billboard      — a project on two posts at the roadside
- * Each piece shows itself only while the auto-rickshaw is near it.
+ * Each piece shows itself only while the bike is near it.
  */
 import { useMemo, useRef, useState, type ReactNode } from 'react';
 import * as THREE from 'three';
@@ -40,8 +40,8 @@ function Word({ text, pos, delay, at, mat, size = 1.6 }: { text: string; pos: [n
 }
 
 export function FloatingWords() {
-  // over the Vaigai bridge, facing the auto as it comes south
-  const at = 30;
+  // over the promenade by Clarence Pier, facing the bike as it rides west along the seafront
+  const at = AT.pier - 6;
   const p = pointAt(at + 17);
   const { size } = useThree();
   const fit = Math.max(.62, Math.min(1, size.width / size.height * 1.5)); // shrink the words on tall phone screens
@@ -50,7 +50,7 @@ export function FloatingWords() {
     ['I design how', -2.6, 6.6, orange, 1.6], ['products feel.', 3.0, 4.4, orange, 1.6],
   ];
   return (
-    <group position={[p.x, 0, p.z]} rotation-y={Math.PI} scale={fit}>
+    <group position={[p.x, 0, p.z]} rotation-y={faceRoad(at + 17)} scale={fit}>
       {words.map(([t, x, y, mat, s], i) => <Word key={t} text={t} pos={[x, y, 0]} delay={i} at={at} mat={mat} size={s} />)}
     </group>
   );
@@ -149,22 +149,24 @@ export function Billboard({ p, d, side }: { p: Project; d: number; side: number 
 
 /* ---------- all content along the road ---------- */
 export function WorldContent() {
-  const about = AT[5] + 4;
-  const work = AT[9];
-  const web = useMemo(() => PROJECTS.web.map((p, i) => ({ p, d: work + 14 + i * 24, side: i % 2 ? -1 : 1 })), [work]);
-  const ent = AT[27] - 14;
-  const concepts = PROJECTS.concept.map((p, i) => ({ p, d: AT[24] + 30 + i * 22, side: i % 2 ? 1 : -1 }));
+  const about = AT.roundtower;
+  const work = AT.gunwharf;
+  // web projects line the road from Gunwharf, under the Spinnaker Tower, to the Dockyard gate
+  const web = useMemo(() => PROJECTS.web.map((p, i) => ({ p, d: work + 12 + i * 20, side: i % 2 ? 1 : -1 })), [work]);
+  const ent = AT.guildhall;
+  // concepts on the way from the Dockyard to Guildhall Square
+  const concepts = PROJECTS.concept.map((p, i) => ({ p, d: AT.thinking + 18 + i * 16, side: i % 2 ? 1 : -1 }));
   return (
     <>
       <FloatingWords />
 
       <StreetLetters text="ABOUT ME" d={about - 26} side={-1} />
-      <WorldPanel d={about} ahead={13} side={1} up={4.4} turn={.2} range={[-24, 8]} width={520}>
-        <span className="lbl"><b>About</b> · Madurai → Coimbatore → worldwide</span>
+      <WorldPanel d={about} ahead={14} side={-.4} up={5.4} turn={-.1} range={[-24, 8]} width={520}>
+        <span className="lbl"><b>About</b> · Old Portsmouth, by the Round Tower</span>
         <h2>{CASES.about.t}</h2>
         <p className="lead">{CASES.about.lead}</p>
         <p>{HERO.lede[0]}<strong>{HERO.lede[1]}</strong>{HERO.lede[2]}</p>
-        <p className="hand">{HERO.note}</p>
+        <p className="hand">{HERO.city}</p>
         <div className="acts"><button className="btn sm brand" onClick={() => useStore.getState().setCase('about')}>Open the notebook</button><a className="btn sm light" href={PERSON.resume} target="_blank" rel="noopener">Résumé ↗</a></div>
         <ul className="tick">{TICKER.map(t => <li key={t}>{t}</li>)}</ul>
       </WorldPanel>
@@ -172,18 +174,18 @@ export function WorldContent() {
       <StreetLetters text="WORK" d={work - 6} side={-1} turn={.6} />
       {web.map(w => <Billboard key={w.p.n} {...w} />)}
 
-      <WorldPanel d={AT[17] - 2} ahead={16} side={-.6} up={6.6} turn={-.15} range={[-24, 8]} width={500}>
-        <span className="lbl"><b>Case study 01</b> · at the Teppakulam</span>
+      <WorldPanel d={AT.warrior} ahead={16} side={-.6} up={6.2} turn={-.15} range={[-24, 8]} width={500}>
+        <span className="lbl"><b>Case study 01</b> · beside HMS Warrior</span>
         <ProjectCard p={PROJECTS.case[0]} />
       </WorldPanel>
-      <WorldPanel d={AT[21] - 6} ahead={16} side={.6} up={6.4} turn={-.15} range={[-24, 8]} width={500}>
-        <span className="lbl"><b>Case study 02</b> · by the Nayakkar Mahal</span>
+      <WorldPanel d={AT.victory} ahead={16} side={.6} up={6.2} turn={-.15} range={[-24, 8]} width={500}>
+        <span className="lbl"><b>Case study 02</b> · by HMS Victory</span>
         <ProjectCard p={PROJECTS.case[1]} />
       </WorldPanel>
 
-      <StreetLetters text="THINKING" d={AT[24] - 40} side={1} turn={.45} />
+      <StreetLetters text="THINKING" d={AT.thinking - 34} side={1} turn={.45} />
 
-      {PROJECTS.ent.map((p, i) => <Billboard key={p.n} p={p} d={ent + 14 + i * 9} side={i ? -1 : 1} />)}
+      {PROJECTS.ent.map((p, i) => <Billboard key={p.n} p={p} d={ent - 8 + i * 22} side={i ? 1 : -1} />)}
       {concepts.map(c => <Billboard key={c.p.n} {...c} />)}
 
       <StreetLetters text="CONTACT" d={LENGTH - 44} side={-1} turn={.4} />
@@ -197,7 +199,7 @@ function ContactPanel() {
   const copy = async (v: string) => { try { await navigator.clipboard.writeText(v); say(`Copied ${v}`); } catch { say(`Copy this: ${v}`); } };
   return (
     <WorldPanel d={LENGTH - 16} ahead={15} side={-.5} up={5.6} turn={-.1} range={[-24, 40]} width={500}>
-      <span className="lbl"><b>{CONTACT.label[0]}</b> · Thiruparankundram, after dark</span>
+      <span className="lbl"><b>{CONTACT.label[0]}</b> · University of Portsmouth, after dark</span>
       <p className="hand">{CONTACT.note}</p>
       <h2>{CONTACT.h2a} <em>{CONTACT.h2b}</em></h2>
       <div className="desk">

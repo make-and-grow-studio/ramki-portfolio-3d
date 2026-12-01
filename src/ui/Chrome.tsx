@@ -36,7 +36,7 @@ export function StartGate() {
       <div className="gate-inner">
         <div className="gate-logo"><Logo /></div>
         <div className="gate-count" aria-live="polite">{n}</div>
-        <p className="gate-sub">A day in Madurai, from sunrise to the temple lamps.</p>
+        <p className="gate-sub">A ride through Portsmouth, from the seafront to the university at night.</p>
         <div className="gate-btns" style={{ opacity: n >= 100 ? 1 : .25, pointerEvents: n >= 100 ? 'auto' : 'none' }}>
           <button className="btn brand" onClick={() => go(true)}>Start with sound</button>
           <button className="btn ghost" onClick={() => go(false)}>Start in silence</button>
@@ -72,9 +72,9 @@ export function TopBar() {
   );
 }
 
-/* ---------- full-screen menu: jump the auto-rickshaw to a stop ---------- */
+/* ---------- full-screen menu: jump the ride to a stop ---------- */
 const MENU: [string, string, string][] = [
-  ['Madurai', 'Back to the Vaigai', 'start'], ['About', 'At the North gopuram', 'about'], ['Work', 'Twelve projects across the city', 'work'],
+  ['Portsmouth', 'Back to the seafront', 'start'], ['About', 'At the Round Tower', 'about'], ['Work', 'Twelve projects across the city', 'work'],
   ['Thinking', 'Six rings, six streets', 'thinking'], ['Contact', "Let's talk", 'contact'],
 ];
 export function Menu({ goTo }: { goTo: (id: string) => void }) {

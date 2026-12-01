@@ -38,6 +38,7 @@ Every word on the site comes from this file. It was copied word for word from th
 - Lede: An electronics engineer turned experience designer. I design **product UX, web experiences and interfaces** for clients in the UK, Australia, Qatar and India, and I build what I design.
 - Buttons: See the work · Get in touch
 - Handwritten note: psst… that's Madurai, where I'm from — drag the sun
+- New site (Portsmouth ride), About panel note: This is Portsmouth, where my MSc in UX Design starts in January 2027. (rephrased from "MSc UX Design · Portsmouth · Jan 2027"; RJ to confirm)
 - Loading: Plotting Fig. 01…
 - Hints: Drag the sun or moon round the orbit · Click anything · Drag to rotate
 - Title block: Fig. 01 — Madurai · Scale 1 : 5000 · Time [time] · yours · Drawn Ramki
