@@ -13,7 +13,7 @@ import { Sky, Stars } from '@react-three/drei';
 import { EffectComposer, N8AO, Bloom, ToneMapping, Vignette, SMAA, HueSaturation, BrightnessContrast } from '@react-three/postprocessing';
 import { ToneMappingMode } from 'postprocessing';
 import { GUILDHALL, ROUND_TOWER, SPINNAKER, UNIVERSITY, VICTORY, WARRIOR } from './layout';
-import { buildFerry, buildGuildhall, buildGunwharf, buildOldPortsmouth, buildSouthsea, buildSpinnaker, buildUniversity, buildVictory, buildWarrior, buildWaterAndLand } from './landmarks';
+import { buildFerry, buildGuildhall, buildGunwharf, buildOldPortsmouth, buildSouthsea, buildSpinnaker, buildStorehouses, buildUniversity, buildVictory, buildWarrior, buildWaterAndLand } from './landmarks';
 import { buildCity, groundTexture } from './city';
 import { buildBike } from './bike';
 import { M, mergeStatic } from './kit';
@@ -55,15 +55,16 @@ function Rings() {
 
 /* While passing a stop, the camera turns a little towards its landmark and rises. */
 const FOCUS: Record<string, { look: THREE.Vector3; rise: number; pull: number }> = {
-  about: { look: new THREE.Vector3(ROUND_TOWER.x, 6, ROUND_TOWER.z), rise: .8, pull: .26 },
-  work: { look: new THREE.Vector3(SPINNAKER.x, 26, SPINNAKER.z), rise: 1.5, pull: .25 },
-  nepty: { look: new THREE.Vector3(WARRIOR.x, 8, WARRIOR.z), rise: 1, pull: .26 },
-  eivaa: { look: new THREE.Vector3(VICTORY.x, 10, VICTORY.z), rise: 1, pull: .26 },
-  enterprise: { look: new THREE.Vector3(GUILDHALL.x, 14, GUILDHALL.z), rise: 1, pull: .28 },
-  contact: { look: new THREE.Vector3(UNIVERSITY.x, 10, UNIVERSITY.z), rise: 1.5, pull: .25 },
+  // gentle: the rider must always stay in frame, as on the reference
+  about: { look: new THREE.Vector3(ROUND_TOWER.x, 6, ROUND_TOWER.z), rise: .4, pull: .14 },
+  work: { look: new THREE.Vector3(SPINNAKER.x, 18, SPINNAKER.z), rise: .4, pull: .12 },
+  nepty: { look: new THREE.Vector3(WARRIOR.x, 6, WARRIOR.z), rise: .4, pull: .15 },
+  eivaa: { look: new THREE.Vector3(VICTORY.x, 8, VICTORY.z), rise: .4, pull: .15 },
+  enterprise: { look: new THREE.Vector3(GUILDHALL.x, 12, GUILDHALL.z), rise: .4, pull: .15 },
+  contact: { look: new THREE.Vector3(UNIVERSITY.x, 10, UNIVERSITY.z), rise: .4, pull: .14 },
 };
 
-export function Scene() {
+export function Scene({ lowFx = false }: { lowFx?: boolean }) {
   const { camera, scene, size, gl } = useThree();
   (window as any).__gl = gl; (window as any).__scene = scene; // for performance checks in the browser console
   const sky = useRef<any>(null);
@@ -76,7 +77,7 @@ export function Scene() {
     const raw = new THREE.Group();
     const land = buildWaterAndLand(groundTexture());
     const city = buildCity();
-    raw.add(land, buildSpinnaker(), buildGunwharf(), buildWarrior(), buildVictory(), buildOldPortsmouth(), buildSouthsea(), buildGuildhall(), buildUniversity());
+    raw.add(land, buildSpinnaker(), buildGunwharf(), buildWarrior(), buildVictory(), buildOldPortsmouth(), buildSouthsea(), buildGuildhall(), buildUniversity(), buildStorehouses());
     // fuse every static mesh into one mesh per material: hundreds of draw calls become a few dozen
     const merged = mergeStatic(raw);
     const group = new THREE.Group(); group.add(raw, merged, city.group);
@@ -181,7 +182,7 @@ export function Scene() {
       <Stars ref={stars as any} radius={1200} depth={200} count={2500} factor={12} fade />
       <hemisphereLight ref={hemi} args={['#dfe8ff', '#7a6248', .9]} />
       <directionalLight
-        ref={sun} castShadow intensity={3}
+        ref={sun} castShadow={!lowFx} intensity={3}
         shadow-mapSize={small ? [1024, 1024] : [2048, 2048]} shadow-bias={-.0003} shadow-normalBias={.04}
         shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60}
         shadow-camera-near={10} shadow-camera-far={600}
@@ -192,7 +193,7 @@ export function Scene() {
       <Rings />
       <WorldContent />
       <EffectComposer multisampling={0} enableNormalPass={false}>
-        <N8AO aoRadius={small ? 1.4 : 2} intensity={small ? 1.8 : 2.4} distanceFalloff={1} halfRes />
+        <N8AO aoRadius={small ? 1.4 : 2} intensity={lowFx ? 0 : small ? 1.8 : 2.4} distanceFalloff={1} halfRes quality={lowFx ? 'performance' : 'medium'} />
         <Bloom luminanceThreshold={1} luminanceSmoothing={.2} intensity={.7} mipmapBlur />
         <ToneMapping mode={ToneMappingMode.AGX} />
         <HueSaturation saturation={.18} />

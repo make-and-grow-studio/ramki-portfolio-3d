@@ -22,30 +22,22 @@ export const GOSPORT: [number, number][] = [[-400, -300], [-120, -300], [-110, -
 export const SPINNAKER = { x: -27, z: 14, h: 64 };
 export const GUNWHARF = { x: 10, z: 22 };
 export const WARRIOR = { x: -38, z: -78, len: 44 };       // moored along the harbour wall, bow north
-export const VICTORY = { x: 24, z: -118, len: 26 };       // in dry dock, bow north
+export const VICTORY = { x: 40, z: -112, len: 26 };       // in dry dock, bow north
 export const ROUND_TOWER = { x: -16, z: 116 };
-export const SQUARE_TOWER = { x: 8, z: 140 };
+export const SQUARE_TOWER = { x: -4, z: 148 };
 export const CATHEDRAL = { x: 34, z: 92 };
 export const PIER = { x: 128, z: 182 };
 export const CASTLE = { x: 352, z: 186 };
 export const GUILDHALL = { x: 152, z: -66 };
 export const UNIVERSITY = { x: 246, z: -4 };
-export const COMMON = { x0: 60, x1: 330, z0: 118, z1: 162 };   // Southsea Common, the big lawn by the sea
+export const COMMON = { x0: 60, x1: 330, z0: 112, z1: 152 };   // Southsea Common, the big lawn by the sea
 
 /*
- * The ride: the road the bike follows, as named points (x, z).
- * Seafront by Southsea Castle → west past Clarence Pier → Old Portsmouth and the Round Tower →
- * up the High Street → Gunwharf under the Spinnaker Tower → the Historic Dockyard (HMS Warrior,
- * HMS Victory) → east to Guildhall Square → the University at night.
- * The corners are rounded automatically (journey/route.ts), and houses are cleared along it (city.ts).
+ * The ride, built like the reference: long straight runs joined by wide, gentle bends.
+ *   1. west along the Southsea seafront (Clarence Pier)
+ *   2. north past the Round Tower, Gunwharf and the Spinnaker Tower, HMS Warrior
+ *   3. east past HMS Victory, then a bend south to the Guildhall and the University
+ * Corners are turned into arcs of ROUTE_RADIUS in journey/route.ts.
  */
-export const ROUTE: { x: number; z: number; name?: string }[] = [
-  { x: 360, z: 160, name: 'start' }, { x: 300, z: 160 }, { x: 240, z: 160 }, { x: 180, z: 160 },
-  { x: 128, z: 160, name: 'pier' }, { x: 82, z: 158 }, { x: 50, z: 150 }, { x: 26, z: 136 },
-  { x: 4, z: 120, name: 'roundtower' }, { x: 12, z: 102 }, { x: 18, z: 80 }, { x: 18, z: 60 },
-  { x: 14, z: 42, name: 'gunwharf' }, { x: 8, z: 20, name: 'spinnaker' }, { x: 6, z: -10 }, { x: 6, z: -40 },
-  { x: 0, z: -58, name: 'dockgate' }, { x: -16, z: -74, name: 'warrior' }, { x: -14, z: -98 },
-  { x: 2, z: -112, name: 'victory' }, { x: 30, z: -104 }, { x: 62, z: -94 }, { x: 96, z: -84, name: 'thinking' },
-  { x: 126, z: -64 }, { x: 150, z: -40, name: 'guildhall' }, { x: 172, z: -30 }, { x: 196, z: -24 },
-  { x: 208, z: -30, name: 'university' },
-];
+export const ROUTE_CORNERS: [number, number][] = [[360, 160], [8, 160], [8, -150], [190, -150], [190, -6]];
+export const ROUTE_RADIUS = 60;

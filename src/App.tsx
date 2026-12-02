@@ -23,6 +23,7 @@ export default function App() {
   const small = Math.min(innerWidth, innerHeight) < 700;
   const maxDpr = small ? 1.5 : 1.75;
   const [dpr, setDpr] = useState(maxDpr);
+  const [lowFx, setLowFx] = useState(false); // slower computers: no ambient occlusion or shadows, so the ride stays fluid
 
   /* input → ride.target */
   useEffect(() => {
@@ -79,8 +80,8 @@ export default function App() {
       <div className="stage" role="img" aria-label="A motorcycle ride through Portsmouth: along the Southsea seafront past Clarence Pier, Old Portsmouth and the Round Tower, Gunwharf Quays under the Spinnaker Tower, HMS Warrior and HMS Victory in the Historic Dockyard, Guildhall Square, and the University at night.">
         <Canvas shadows flat dpr={dpr} camera={{ fov: 46, near: .5, far: 4000 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
           {/* if the frame rate drops, render at a lower resolution rather than stutter */}
-          <PerformanceMonitor onDecline={() => setDpr(1)} onIncline={() => setDpr(maxDpr)} flipflops={3} onFallback={() => setDpr(1)} />
-          <Suspense fallback={null}><Scene /></Suspense>
+          <PerformanceMonitor onDecline={() => { if (dpr > 1) setDpr(1); else setLowFx(true); }} onIncline={() => setDpr(maxDpr)} flipflops={4} onFallback={() => { setDpr(1); setLowFx(true); }} />
+          <Suspense fallback={null}><Scene lowFx={lowFx} /></Suspense>
         </Canvas>
       </div>
       <BrushReveal />

@@ -4,35 +4,60 @@
  * that one distance in the same frame. That single chain is what keeps the motion smooth.
  */
 import * as THREE from 'three';
-import { ROUTE } from '../world/layout';
+import { GUILDHALL, PIER, ROUND_TOWER, ROUTE_CORNERS, ROUTE_RADIUS, SPINNAKER, VICTORY, WARRIOR } from '../world/layout';
 
-/* ---------- the road: rounded corners, then a smooth curve ---------- */
-// Chaikin corner cutting: replaces every sharp corner with a gentle arc
-function roundCorners(pts: THREE.Vector2[], passes: number) {
-  let p = pts;
-  for (let k = 0; k < passes; k++) {
-    const out = [p[0]];
-    for (let i = 0; i < p.length - 1; i++) out.push(p[i].clone().lerp(p[i + 1], .25), p[i].clone().lerp(p[i + 1], .75));
-    out.push(p[p.length - 1]);
-    p = out;
+/* ---------- the road: straight runs joined by circular arcs, then a smooth curve ---------- */
+function filletPath(corners: [number, number][], R: number) {
+  const P = corners.map(([x, z]) => new THREE.Vector2(x, z));
+  const out: THREE.Vector2[] = [P[0].clone()];
+  for (let i = 1; i < P.length - 1; i++) {
+    const a = P[i - 1], c = P[i], b = P[i + 1];
+    const d1 = c.clone().sub(a).normalize(), d2 = b.clone().sub(c).normalize();
+    const turn = Math.acos(THREE.MathUtils.clamp(d1.dot(d2), -1, 1));        // angle between the runs
+    const cut = R * Math.tan(turn / 2);                                      // how far back from the corner the arc starts
+    const p1 = c.clone().addScaledVector(d1, -cut), p2 = c.clone().addScaledVector(d2, cut);
+    const side = Math.sign(d1.x * d2.y - d1.y * d2.x);
+    const n1 = new THREE.Vector2(-d1.y, d1.x).multiplyScalar(side);         // towards the arc's centre
+    const centre = p1.clone().addScaledVector(n1, R);
+    const a0 = Math.atan2(p1.y - centre.y, p1.x - centre.x), a1 = Math.atan2(p2.y - centre.y, p2.x - centre.x);
+    let da = a1 - a0; while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+    out.push(p1);
+    const steps = Math.ceil(Math.abs(da) * R / 2);
+    for (let k = 1; k < steps; k++) { const t = a0 + da * k / steps; out.push(new THREE.Vector2(centre.x + Math.cos(t) * R, centre.y + Math.sin(t) * R)); }
+    out.push(p2);
   }
-  return p;
+  out.push(P[P.length - 1].clone());
+  // resample evenly every 2 units so the curve below has no uneven stretches
+  const even: THREE.Vector2[] = [];
+  for (let i = 0; i < out.length - 1; i++) {
+    const n = Math.max(1, Math.round(out[i].distanceTo(out[i + 1]) / 2));
+    for (let k = 0; k < n; k++) even.push(out[i].clone().lerp(out[i + 1], k / n));
+  }
+  even.push(out[out.length - 1]);
+  return even;
 }
-const rounded = roundCorners(ROUTE.map(r => new THREE.Vector2(r.x, r.z)), 3);
-export const curve = new THREE.CatmullRomCurve3(rounded.map(v => new THREE.Vector3(v.x, 0, v.y)), false, 'centripetal', .5);
-curve.arcLengthDivisions = 4000;
+const road2d = filletPath(ROUTE_CORNERS, ROUTE_RADIUS);
+export const curve = new THREE.CatmullRomCurve3(road2d.map(v => new THREE.Vector3(v.x, 0, v.y)), false, 'centripetal', .5);
+curve.arcLengthDivisions = 6000;
 export const LENGTH = curve.getLength();
 
-/* distance along the road nearest to a point (used to find where each named place is) */
-const SAMPLES = Array.from({ length: 2001 }, (_, i) => curve.getPointAt(i / 2000));
+/* distance along the road nearest to a point (used to place each stop by its landmark) */
+const SAMPLES = Array.from({ length: 3001 }, (_, i) => curve.getPointAt(i / 3000));
 function distanceNear(x: number, z: number) {
   let best = 0, bd = Infinity;
   SAMPLES.forEach((p, i) => { const q = (p.x - x) ** 2 + (p.z - z) ** 2; if (q < bd) { bd = q; best = i; } });
-  return best / 2000 * LENGTH;
+  return best / 3000 * LENGTH;
 }
-/* distance along the road of each named point in ROUTE, e.g. AT.pier */
-export const AT: Record<string, number> = {};
-ROUTE.forEach(r => { if (r.name) AT[r.name] = distanceNear(r.x, r.z); });
+/* where each stop is along the road: the point of the road closest to its landmark */
+export const AT = {
+  pier: distanceNear(PIER.x, PIER.z),
+  roundtower: distanceNear(ROUND_TOWER.x, ROUND_TOWER.z),
+  gunwharf: distanceNear(SPINNAKER.x, SPINNAKER.z + 18),
+  warrior: distanceNear(WARRIOR.x, WARRIOR.z),
+  victory: distanceNear(VICTORY.x, VICTORY.z),
+  thinking: distanceNear(100, -150),
+  guildhall: distanceNear(GUILDHALL.x, GUILDHALL.z),
+};
 
 const _t = new THREE.Vector3();
 export function pointAt(d: number, out = new THREE.Vector3()) {
@@ -59,15 +84,15 @@ export function faceRoad(d: number, turn = 0) {
  */
 export interface Beat { id: string; d: number; hold: number; slow: number; label: string; hour: number }
 export const BEATS: Beat[] = [
-  { id: 'start', d: 0, hold: 1.2, slow: 10, label: 'Southsea', hour: 17.45 },
-  { id: 'hello', d: AT.pier - 6, hold: 0, slow: 3, label: 'Hello', hour: 17.5 },
-  { id: 'about', d: AT.roundtower, hold: 0, slow: 5, label: 'About', hour: 17.6 },
-  { id: 'work', d: AT.gunwharf, hold: 0, slow: 2, label: 'Work', hour: 17.68 },
-  { id: 'nepty', d: AT.warrior, hold: 0, slow: 5, label: 'Nepty', hour: 17.8 },
-  { id: 'eivaa', d: AT.victory, hold: 0, slow: 5, label: 'Eivaa Homess', hour: 17.92 },
-  { id: 'thinking', d: AT.thinking, hold: 2.4, slow: 10, label: 'Thinking', hour: 18.15 },
-  { id: 'enterprise', d: AT.guildhall, hold: 0, slow: 3, label: 'Enterprise', hour: 18.3 },
-  { id: 'contact', d: LENGTH - 12, hold: 0, slow: 6, label: 'Contact', hour: 19.3 },
+  { id: 'start', d: 0, hold: 1.2, slow: 6, label: 'Southsea', hour: 17.45 },
+  { id: 'hello', d: AT.pier - 6, hold: 0, slow: 1.5, label: 'Hello', hour: 17.5 },
+  { id: 'about', d: AT.roundtower, hold: 0, slow: 2.5, label: 'About', hour: 17.6 },
+  { id: 'work', d: AT.gunwharf, hold: 0, slow: 1, label: 'Work', hour: 17.68 },
+  { id: 'nepty', d: AT.warrior, hold: 0, slow: 2.5, label: 'Nepty', hour: 17.8 },
+  { id: 'eivaa', d: AT.victory, hold: 0, slow: 2.5, label: 'Eivaa Homess', hour: 17.92 },
+  { id: 'thinking', d: AT.thinking, hold: 2.4, slow: 6, label: 'Thinking', hour: 18.15 },
+  { id: 'enterprise', d: AT.guildhall, hold: 0, slow: 1.5, label: 'Enterprise', hour: 18.3 },
+  { id: 'contact', d: LENGTH - 12, hold: 0, slow: 3, label: 'Contact', hour: 19.3 },
 ];
 const ROAD_PER_UNIT = 60;     // road units travelled per scroll unit at cruising pace
 const SLOW_WIDTH = 13;        // how far before and after a stop the bike eases off
@@ -128,28 +153,25 @@ export const ride = {
 };
 
 /*
- * Advance the ride by one frame. One smoothing step, nothing else: the scroll eases towards the
- * target like a heavy flywheel, and the bike sits exactly where the eased scroll says.
- * The waiting scroll is capped, so a hard flick can't make the bike rocket.
+ * Advance the ride by one frame. Like the reference, the scroll is a heavy flywheel: each frame the
+ * bike closes only a small part of the gap to where you scrolled, so it builds up speed gently and
+ * glides to a stop over a second or two. Two stages in a row (a quick one, then the slow glide)
+ * mean even a single mouse-wheel notch starts the bike off smoothly instead of with a jolt.
  */
-const OMEGA = 3.6;  // spring stiffness: how quickly the bike catches up with the scroll (per second)
-const GAP = 8;      // at most this many road units (at cruising pace) of scroll waiting to be ridden
-let pv = 0; // speed of the smoothed scroll
+const QUICK = 7;     // first stage, per second: softens each wheel notch
+const GLIDE = 1.15;  // second stage, per second: the long glide (reference ≈ 0.72)
+let mid = 0;         // output of the first stage
+const LEAD = 30;     // road units (at cruising pace) the scroll may run ahead of the bike
 export function stepRide(dt: number) {
-  const gap = GAP / ROAD_PER_UNIT / TOTAL;
-  ride.target = THREE.MathUtils.clamp(ride.target, Math.max(0, ride.p - gap), Math.min(1, ride.p + gap));
   const before = ride.d;
-  if (ride.snap) { ride.p = ride.target; pv = 0; }
+  // a hard flick can't send the bike rocketing: the scroll may run at most LEAD road units ahead
+  const lead = LEAD / ROAD_PER_UNIT / TOTAL;
+  if (!ride.snap) ride.target = THREE.MathUtils.clamp(ride.target, ride.p - lead, ride.p + lead);
+  if (ride.snap) { mid = ride.p = ride.target; }
   else {
-    // critically damped spring: a mouse-wheel notch changes the acceleration, never the speed directly,
-    // so the bike's speed always changes smoothly (no jolt on each notch)
-    const steps = Math.max(1, Math.ceil(dt / (1 / 120)));
-    for (let i = 0; i < steps; i++) {
-      const h = dt / steps;
-      pv += (OMEGA * OMEGA * (ride.target - ride.p) - 2 * OMEGA * pv) * h;
-      ride.p += pv * h;
-    }
-    ride.p = THREE.MathUtils.clamp(ride.p, 0, 1);
+    mid += (ride.target - mid) * (1 - Math.exp(-dt * QUICK));
+    ride.p += (mid - ride.p) * (1 - Math.exp(-dt * GLIDE));
+    if (Math.abs(ride.target - ride.p) < 1e-7) ride.p = ride.target;
   }
   const s = sample(ride.p);
   ride.d = s.d;

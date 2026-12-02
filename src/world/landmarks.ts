@@ -115,12 +115,12 @@ export function buildGunwharf() {
   // low glass-and-white shopping buildings around the plaza
   g.add(texBox(16, 9, 26, M.glass, 20, 0, -12)); g.add(box(16.4, .6, 26.4, M.white, 20, 9, -12));
   g.add(texBox(14, 8, 18, M.glass, 20, 0, 22)); g.add(box(14.4, .6, 18.4, M.white, 20, 8, 22));
-  g.add(texBox(12, 11, 14, M.white, -14, 0, -28));
+  g.add(texBox(12, 11, 14, M.white, -22, 0, -28));
   // No. 1 Gunwharf Quays, "the Lipstick": a tall round tower with a red top
   g.add(mesh(new THREE.CylinderGeometry(5.5, 5.5, 44, 24), M.glass, 30, 22, -32));
   g.add(mesh(new THREE.CylinderGeometry(5.7, 5.7, 5, 24), M.red, 30, 46.5, -32));
   // old Vulcan building: Georgian brick storehouse with a clock
-  g.add(texBox(30, 10, 10, M.brick, -6, 0, 32)); const r = mesh(gableRoof(30, 10, 3, M.slate), M.slate, -6, 10, 32); g.add(r);
+  g.add(texBox(30, 10, 10, M.brick, 26, 0, 40)); const r = mesh(gableRoof(30, 10, 3, M.slate), M.slate, 26, 10, 40); g.add(r);
   return g;
 }
 
@@ -200,9 +200,13 @@ export function buildVictory() {
   g.add(box(B * .8, 3, 3, paint, 0, D, -L * .46)); // stern galleries
   masts(g, L, [30, 34, 26], 3, D);
   const bowsprit = mesh(new THREE.CylinderGeometry(.15, .35, 14, 6), M.wood, 0, D + 2, L * .6); bowsprit.rotation.x = Math.PI / 2 - .3; g.add(bowsprit);
-  // the Georgian dockyard buildings beside her
-  [[34, 10, 0], [34, 10, -40], [34, 10, 40]].forEach(([x, , z]) => {
-    g.add(texBox(14, 12, 36, M.darkBrick, x, 4, z)); g.add(mesh(gableRoof(36, 14, 4, M.slate), M.slate, x, 16, z).rotateY(Math.PI / 2));
+  return g;
+}
+/* the long Georgian storehouses of the Historic Dockyard, north of the road */
+export function buildStorehouses() {
+  const g = new THREE.Group();
+  [[95, -186], [135, -186], [-8, -200]].forEach(([x, z]) => {
+    g.add(texBox(36, 12, 14, M.darkBrick, x, 0, z)); g.add(mesh(gableRoof(36, 14, 4, M.slate), M.slate, x, 12, z));
   });
   return g;
 }
